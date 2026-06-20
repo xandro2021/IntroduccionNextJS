@@ -7,7 +7,7 @@
 #+CAPTION: Universidad de Costa Rica Sede de Siquirres
 #+attr_html: :width 50 px
 #+attr_html: :height 50 px
-#+html: <p align="center"><img src="./imagesNotas/UCR.png" /></p>
+#+html: <p align="center"><img src="https://github.com/xandro2021/IntroduccionNextJS/blob/main/imagesNotas/UCR.png?raw=true" /></p>
 ** Descripción
 Implementación de un Sitio Web dinámico con Next.js
 ** Curso
@@ -647,7 +647,7 @@ Ayudan a organizar los proyectos donde cada carpeta será una ruta. Si quiero qu
 #+CAPTION: Imagen de archivos reservados
 #+attr_html: :width 50 px
 #+attr_html: :height 50 px
-#+html: <p align="center"><img src="./imagesNotas/archivosReservados.png" /></p>
+#+html: <p align="center"><img src="https://github.com/xandro2021/IntroduccionNextJS/blob/main/imagesNotas/archivosReservados.png?raw=true" /></p>
 *** layout (app/layout.tsx)
 + Diseño global que comparten una URL o segmentos hijos
 + Los segmentos de tipo archivo deben tener las extensiones .js, .jsx, o .tsx
