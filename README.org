@@ -1,0 +1,1553 @@
+#+title: Investigando Next
+#+author: Alejandro Salazar y Angelin Aguilar
+
+* Investigación aplicada
+** Cover
+#+NAME: UCR
+#+CAPTION: Universidad de Costa Rica Sede de Siquirres
+#+attr_html: :width 50 px
+#+attr_html: :height 50 px
+#+html: <p align="center"><img src="https://drive.google.com/file/d/14LLgP0VKJaSKwyGk9F8-Rjt3ufOmd-8y/view?usp=drive_link" /></p>
+[[https://drive.google.com/file/d/14LLgP0VKJaSKwyGk9F8-Rjt3ufOmd-8y/view?usp=drive_link][UCR]]
+** Descripción
+Implementación de un Sitio Web dinámico con Next.js
+** Curso
+IF-4101 Lenguajes para Aplicaciones Comerciales
+** Profesor
+ Mauricio Argüello Solano.
+** Estudiantes
++ Roger Alejandro Salazar Castro B15980
++ Angelin Aguilar Miranda C30132
+** Ciclo
+I Ciclo del 2026
+* Inicio proyecto
+** Beneficios de PNPM sobre NPM
+*** Menor consumo de espacio en disco
+Mantiene una caché global y reutiliza archivos mediante enlaces duros (hard links) en lugar de duplicarlos en cada proyecto.
+*** Instalaciones más rápidas
+Al reutilizar paquetes ya descargados, muchas instalaciones son considerablemente más rápidas que con npm.
+*** Dependencias más estrictas
+Evita que un paquete acceda accidentalmente a dependencias que no declaró en su package.json, ayudando a detectar errores de configuración.
+*** Mejor soporte para monorepos
+Los workspaces de pnpm son considerados por muchos más eficientes y fáciles de administrar que los de npm.
+*** Menor tráfico de red
+Los paquetes descargados una vez pueden reutilizarse en múltiples proyectos.
+*** Bloqueo de versiones más confiable
+El archivo pnpm-lock.yaml suele producir instalaciones muy reproducibles entre diferentes máquinas.
+*** Comandos similares a npm
+La curva de aprendizaje es baja:
+#+begin_src bash
+npm install      -> pnpm install
+npm run dev      -> pnpm dev
+npm install pkg  -> pnpm add pkg
+npm uninstall    -> pnpm remove
+npx comando      -> pnpm dlx comando
+#+end_src
+*** Excelente integración con proyectos modernos
+Funciona muy bien con Next.js, React, Vue, Angular, Astro, Turborepo y Nx.
+** PNPM
+#+begin_src bash
+pnpm dlx create-next-app@14 mi-app
+cd mi-app
+pnpm approve-builds
+pnpm install
+pnpm add bootstrap
+pnpm add mongoose
+pnpm add -D @types/mongoose
+#+end_src
+** NPM
+Viene por defecto, pero por cuestiones de seguridad se recomienda mejor usar PNPM
+#+begin_src bash
+npx create-next-app@14 mi-app
+npm install
+npm install bootstrap
+npm install mongoose
+npm install --save-dev @types/mongoose
+#+end_src
+* .env
+Documento en el cual se agregan las variables de entorno, en este caso lo usaremos para agregar el string de conexión de la base de datos
+** Crear archivo de .env
+Importante modificar el valor según el stringo de conexión que se les muestra en MongoDB Compass
+#+begin_src bash
+echo MONGODB_URI=mongodb://root:root@localhost:27017/ejemploNext?authSource=admin > .env.local
+#+end_src
+* Modificar tailwind.config.ts
+Archivo de configuración para importar tailwindcss en caso de que fueran a utilizarlo
+#+begin_src js
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+
+    },
+  },
+  plugins: [],
+};
+
+export default config;
+#+end_src
+* CSS - app/globals.css
+Estilos globales que van  a ser usados por nuestra pequeña aplicación
+#+begin_src css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* styles.css */
+:root {
+  /* Fuentes */
+  --fuente-headings: 'Inter', sans-serif;
+  --fuente-textos: 'Open Sans', sans-serif;
+
+  /* Breakpoints */
+  --telefono: 480px;
+  --tablet: 768px;
+  --desktop: 1024px;
+
+  /* Colores */
+  --azul: #2563EB;
+
+  --blanco: #FFFFFF;
+  --negro: #000000;
+
+  --rojo: rgb(169, 0, 0);
+  --color-barra: rgb(42, 139, 197);
+  --color-barra-hover: rgb(42, 120, 197);
+  --rojo-hover: rgb(130, 0, 0);
+  --verde: rgb(0, 120, 0);
+
+  --separacion: 5rem;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+}
+
+,*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: var(--fuente-textos);
+  font-size: 2rem;
+  line-height: 1.8;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+}
+
+@media (min-width: 768px) {
+  body {
+    height: 100%;
+  }
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+header,
+footer {
+  flex: 0 0 auto;
+}
+
+body main {
+  flex: 1 0 auto;
+}
+
+p {
+  color: var(--negro);
+  font-size: 2rem;
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-headings);
+  margin: calc(var(--separacion) / 2) 0;
+  font-weight: 300;
+  text-align: center;
+}
+
+h1 { font-size: 3.8rem; }
+h2 { font-size: 3.4rem; }
+h3 { font-size: 3rem; }
+h4 { font-size: 2.6rem; }
+
+.contenedor {
+  width: 95%;
+  max-width: 120rem;
+  margin: 0 auto;
+}
+
+a {
+  text-decoration: none;
+}
+
+a, button, .btn {
+  font-size: 2rem;
+}
+
+li {
+    list-style: none;
+}
+
+
+img,
+picture {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.form-control,
+.form-select {
+  font-size: 2rem;
+}
+
+.pd-y-extra {
+  padding-top: 5rem;
+  padding-bottom: 10rem;
+}
+
+.pd-b-extra {
+  padding-bottom: 5rem;
+}
+
+.btn {
+  padding: .5rem 1rem;
+}
+
+.navbar {
+  background-color: var(--color-barra);
+}
+
+.navbar_titulo {
+  font-weight: bold;
+  color: var(--blanco);
+}
+
+.navbar_titulo_span {
+  display: block;
+  font-size: 2.3rem;
+  color: var(--blanco);
+  font-weight: bold;
+}
+
+.navbar_ul {
+  flex: 1;
+  padding-left: 0;
+}
+
+@media (min-width: 768px) {
+  .navbar_ul {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.navbar_li,
+.navbar_a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: var(--blanco);
+  text-align: center;
+}
+
+.navbar_li:hover,
+.navbar_a:hover {
+  background-color: var(--azul);
+}
+
+.footer {
+  background: var(--negro);
+}
+
+.footer_texto {
+  padding: 2rem;
+  color: var(--blanco);
+  text-align: center;
+}
+
+.hero_texto {
+  font-size: 1.8rem;
+}
+
+.carousel {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.carousel-caption {
+  background-color: rgb(0 0 0 / 0.7);
+  border-radius: 2rem;
+}
+
+.carousel-caption p{
+  color: var(--blanco);
+}
+
+.carousel-inner {
+  height: 500px;
+  overflow: hidden;
+}
+
+.carousel-item {
+  height: 100%;                 /* que ocupe toda la altura del .carousel-inner */
+  position: relative;           /* para posicionar la imagen */
+  object-fit: cover;
+  object-position: center center;
+}
+
+.carousel-image {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .carousel-inner {
+    height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-inner {
+    height: 280px;
+  }
+}
+
+.banner {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: top center;
+}
+
+.banner_img1 {
+  background-position: center center;
+  background-image:
+    linear-gradient(rgb(0 0 0 / .4) 0%, rgb(0 0 0 / .8) 100%),
+    url("/img/banner2.jpg");
+}
+
+.banner_img2 {
+  background-image:
+    linear-gradient(rgb(0 0 0 / .4) 0%, rgb(0 0 0 / .8) 100%),
+    url("/img/banner1.jpg");
+}
+
+.banner_titulo,
+.banner_parrafo {
+  color: var(--blanco);
+}
+
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 75%;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.map-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#+end_src
+
+* Parte I - Landing Page
+Empecemos creando una simple landing page. En vez de index.html, los archivos index en NextJS se llaman page.tsx
+** Crear una carpeta public para imagenes
+Copiar las imagenes en la carpeta creada
+#+begin_src bash
+mkdir -p public/img
+#+end_src
+** Componentes
+Un componente es simplemente una función de React que devuelve una parte de la interfaz gráfica (UI), lo cual facilita la reutilizacion de codigo.
+*** Tipos de Componentes
+**** Server Components
+Es el tipo por defecto y se ejecuta en el servidor.
+***** Ventajas
++ Acceso directo a la base de datos.
++ Más rápidos para cargar.
++ Mejor SEO.
++ Menos JavaScript enviado al navegador.
+**** Client Components
+Se ejecutan en el navegador y deben de declararse con: "use client";
+***** Utilizan
++ useState()
++ useEffect()
++ onClick
++ window
++ document
+*** Crear la carpeta components para los componentes reutilizables
+Copiar los archivos Navbar.tsx y Footer.tsx
+#+begin_src bash
+mkdir components
+touch components/Navbar.tsx
+touch components/Footer.tsx
+touch components/BootstrapCarousel.tsx
+#+end_src
+
+*** components/Navbar.tsx
+#+begin_src js
+import Link from "next/link";
+
+export default function Navbar() {
+  return (
+    <nav className="navbar">
+      <div className="contenedor">
+        <div>
+          <h1 className="navbar_titulo">
+            SuperGYM
+            <span className="navbar_titulo_span">
+              Siquirres
+            </span>
+          </h1>
+        </div>
+
+        <ul className="navbar_ul">
+          <li className="navbar_li">
+            <Link className="navbar_a" href="/">
+              Inicio
+            </Link>
+          </li>
+
+          <li className="navbar_li">
+            <Link className="navbar_a" href="/clientes">
+              Clientes
+            </Link>
+          </li>
+
+          <li className="navbar_li">
+            <Link className="navbar_a" href="/horarios">
+              Horarios
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  );
+}
+#+end_src
+
+*** components/Footer.tsx
+#+begin_src js
+export default function Footer() {
+    return (
+        <footer className="footer">
+            <div className="container">
+                <p className="footer_texto">
+                    © 2026 - Investigacion Aplicada - Introduccion a Next.js - Alejandro - Angelin
+                </p>
+            </div>
+        </footer>
+    );
+}
+#+end_src
+
+*** components/BootstrapCarousel.tsx
+Ejemplo de un Client Component
+#+begin_src js
+"use client";
+
+import { useEffect } from "react";
+import Image from "next/image";
+
+export default function BootstrapCarousel() {
+    useEffect(() => {
+        import("bootstrap/dist/js/bootstrap.bundle.min.js");
+    }, []);
+
+    return (
+        <div
+            id="carouselSiquirres"
+            className="carousel slide"
+            data-bs-ride="carousel"
+        >
+            <div className="carousel-indicators">
+                <button
+                    type="button"
+                    data-bs-target="#carouselSiquirres"
+                    data-bs-slide-to="0"
+                    className="active"
+                />
+
+                <button
+                    type="button"
+                    data-bs-target="#carouselSiquirres"
+                    data-bs-slide-to="1"
+                />
+
+                <button
+                    type="button"
+                    data-bs-target="#carouselSiquirres"
+                    data-bs-slide-to="2"
+                />
+
+                <button
+                    type="button"
+                    data-bs-target="#carouselSiquirres"
+                    data-bs-slide-to="3"
+                />
+            </div>
+
+            <div className="carousel-inner">
+                <div className="carousel-item active">
+                    <Image
+                        src="/img/galeria_01.jpg"
+                        alt="Pesas"
+                        fill
+                        className="carousel-image"
+                        sizes="(max-width:768px) 100vw, 1200px"
+                    />
+
+                    <div className="carousel-caption d-none d-md-block">
+                        <h5>Pesas</h5>
+                        <p>Disponemos de todo tipo de pesas</p>
+                    </div>
+                </div>
+
+                <div className="carousel-item">
+                    <Image
+                        src="/img/galeria_02.jpg"
+                        alt="Clases"
+                        fill
+                        className="carousel-image"
+                        sizes="(max-width:768px) 100vw, 1200px"
+                    />
+
+                    <div className="carousel-caption d-none d-md-block">
+                        <h5>Clases Participativas</h5>
+                        <p>
+                            Brindamos asesorías para realizar las correcciones
+                            en la forma de ejecutar las rutinas
+                        </p>
+                    </div>
+                </div>
+
+                <div className="carousel-item">
+                    <Image
+                        src="/img/galeria_03.jpg"
+                        alt="Cardio"
+                        fill
+                        className="carousel-image"
+                        sizes="(max-width:768px) 100vw, 1200px"
+                    />
+
+                    <div className="carousel-caption d-none d-md-block">
+                        <h5>Cardio</h5>
+                        <p>
+                            Contamos con maquinaria especializada
+                        </p>
+                    </div>
+                </div>
+
+                <div className="carousel-item">
+                    <Image
+                        src="/img/galeria_04.jpg"
+                        alt="Todos los niveles"
+                        fill
+                        className="carousel-image"
+                        sizes="(max-width:768px) 100vw, 1200px"
+                    />
+
+                    <div className="carousel-caption d-none d-md-block">
+                        <h5>Todos los niveles</h5>
+                        <p>
+                            Ven e inicia en este mundo
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <button
+                className="carousel-control-prev"
+                type="button"
+                data-bs-target="#carouselSiquirres"
+                data-bs-slide="prev"
+            >
+                <span
+                    className="carousel-control-prev-icon"
+                    aria-hidden="true"
+                />
+            </button>
+
+            <button
+                className="carousel-control-next"
+                type="button"
+                data-bs-target="#carouselSiquirres"
+                data-bs-slide="next"
+            >
+                <span
+                    className="carousel-control-next-icon"
+                    aria-hidden="true"
+                />
+            </button>
+        </div>
+    );
+}
+#+end_src
+
+** app/layout.tsx
+Este es el equivalente a los layouts de las plantillas que hemos vistos en otros lenguajes de programación. Lo usamos para evitar lo duplicación de codigo. Se usa el mismo html, body, navbar y footer, de manera que solo inyectamos el contenido.
+#+begin_src js
+import type { Metadata } from "next";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./globals.css";
+
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Gimnasio con Next.js",
+  description: "Proyecto de investigacion, Introduccion a Next.js",
+};
+
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="es">
+      <body>
+        <Navbar />
+
+        <main>
+          {children}
+        </main>
+
+        <Footer />
+      </body>
+    </html>
+  );
+}
+#+end_src
+
+** Archivos Reservados en Next
+Ayudan a organizar los proyectos donde cada carpeta será una ruta. Si quiero que el proyecto tenga la ruta /products/news entonces debo de crear las carpetas respectivas carpetas de products y dentro la carpeta o archivo de news
+#+NAME: UCR
+#+CAPTION: Universidad de Costa Rica Sede de Siquirres
+#+attr_html: :width 50 px
+#+attr_html: :height 50 px
+#+html: <p align="center"><img src="https://drive.google.com/file/d/1gM_pJk9oPNZJGH3ulq1t33djhqZ8Dga2/view?usp=drive_link" /></p>
+[[https://drive.google.com/file/d/1gM_pJk9oPNZJGH3ulq1t33djhqZ8Dga2/view?usp=drive_link][archivosReservados]]
+*** Imagen de archivos reservados
+#+NAME: archivosReservados
+#+CAPTION: Imagen de archivos reservados
+#+attr_html: :width 50 px
+#+attr_html: :height 50 px
+#+html: <p align="center"><img src="./imagesNotas/archivosReservados.png" /></p>
+*** layout (app/layout.tsx)
++ Diseño global que comparten una URL o segmentos hijos
++ Los segmentos de tipo archivo deben tener las extensiones .js, .jsx, o .tsx
+*** page (app/page.tsx)
++ Se encarga del diseño único para una URL
+*** loading
++ Componente que se muestra mientras carga una página con Suspense
+*** not-found
++ Componente que se muestra cuando un recurso no es encontado
+*** error
++ Componente que se muestra cuando hay erroes inesperados
+*** route
++ Componente para crear endpoints de una REST API
+
+** app/page.tsx
+Este vendria siendo el index.html, en su lugar se llama page.tsx y está en la raíz de app. Los page.tsx son vistas/views
+#+begin_src js
+import Link from "next/link";
+import BootstrapCarousel from "@/components/BootstrapCarousel";
+
+export default function HomePage() {
+    return (
+        <>
+            <section className="hero text-center pd-y-extra banner banner_img1">
+                <div className="container">
+                    <h1 className="display-4 fw-bold banner_titulo">
+                        SuperGYM
+                        <br />
+                        <span className="text-primary">
+                            Siquirres
+                        </span>
+                    </h1>
+
+                    <p className="hero_texto banner_parrafo mt-4">
+                        Ofreciendo servicios de entrenamiento
+                        a servicio del pueblo Siquirreño para
+                        promover el ejercicio y el cuidado de la salud.
+                    </p>
+
+                    <p className="fw-bold banner_parrafo">
+                        Desde 2013 formando la importancia de cuidar
+                        la salud mediante el ejercicio en Siquirres,
+                        Limón.
+                    </p>
+
+                    <div className="mt-4">
+                        <Link
+                            href="/clientes"
+                            className="btn btn-primary btn-lg me-3"
+                        >
+                            Lista de miembros
+                        </Link>
+
+                        <Link
+                            href="/horarios"
+                            className="btn btn-outline-primary btn-lg"
+                        >
+                            Horarios disponibles
+                        </Link>
+                    </div>
+                </div>
+            </section>
+
+            <section className="seccion pd-y-extra pd-b-extra">
+                <h2 className="text-center mb-5">
+                    Nuestras Instalaciones
+                </h2>
+
+                <div className="container-xl">
+                    <BootstrapCarousel />
+                </div>
+            </section>
+        </>
+    );
+}
+#+end_src
+
+** Correr la Aplicación
+Antes de correr la aplicación no olviden copiar las imagenes a la carpeta public/img
+#+begin_src bash
+pnpm run dev
+#+end_src
+
+* Parte II - CRUD
+Ahora procedamos a consumir una base de datos haciendo uso únicamente de Next.js, en este caso usaremos MongoDB. Verifiquen que la base de datos esté en ejecución por medio de MongoDB Compass
+** Estructura carpetas
+Procedemos a crear la estructura de carpetas y archivos requeridos para nuestro CRUD
+#+begin_src bash
+# carpetas
+mkdir lib models
+mkdir -p components/{clientes,horarios}
+
+mkdir -p app/clientes/nuevo
+mkdir -p app/clientes/editar/[id]/
+
+mkdir -p app/horarios/nuevo
+mkdir -p app/horarios/editar/[id]/
+
+mkdir -p app/api/horarios/[id]/
+
+# archivos en blanco
+touch lib/mongodb.ts
+touch models/Cliente.ts
+touch models/Horario.ts
+
+touch components/clientes/FormularioCliente.tsx
+
+touch components/horarios/BotonEliminar.tsx
+touch components/horarios/FormularioHorario.tsx
+
+touch app/clientes/actions.ts
+touch app/clientes/page.tsx
+touch app/clientes/nuevo/page.tsx
+touch app/clientes/editar/[id]/page.tsx
+
+touch app/horarios/page.tsx
+touch app/horarios/nuevo/page.tsx
+touch app/horarios/editar/[id]/page.tsx
+
+touch app/api/horarios/route.ts
+touch app/api/horarios/[id]/route.ts
+#+end_src
+** Diagrama de como debería de verse
+#+begin_src bash
+❯ tree -I 'node_modules'
+.
+├── app
+│   ├── api
+│   │   └── horarios
+│   │       └── [id]
+│   │           └── route.ts
+│   ├── clientes
+│   │   ├── actions.ts
+│   │   ├── editar
+│   │   │   └── [id]
+│   │   │       └── page.tsx
+│   │   ├── nuevo
+│   │   │   └── page.tsx
+│   │   └── page.tsx
+│   ├── favicon.ico
+│   ├── fonts
+│   │   ├── GeistMonoVF.woff
+│   │   └── GeistVF.woff
+│   ├── globals.css
+│   ├── horarios
+│   │   ├── editar
+│   │   │   └── [id]
+│   │   │       └── page.tsx
+│   │   ├── nuevo
+│   │   │   └── page.tsx
+│   │   └── page.tsx
+│   ├── layout.tsx
+│   └── page.tsx
+├── components
+│   ├── BootstrapCarousel.tsx
+│   ├── clientes
+│   │   └── FormularioCliente.tsx
+│   ├── Footer.tsx
+│   ├── horarios
+│   │   ├── BotonEliminar.tsx
+│   │   └── FormularioHorario.tsx
+│   └── Navbar.tsx
+├── lib
+│   └── mongodb.ts
+├── models
+│   ├── Cliente.ts
+│   └── Horario.ts
+├── next.config.mjs
+├── next-env.d.ts
+├── package.json
+├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
+├── postcss.config.mjs
+├── public
+│   └── img
+│       ├── banner1.jpg
+│       ├── banner2.jpg
+│       ├── galeria_01.jpg
+│       ├── galeria_02.jpg
+│       ├── galeria_03.jpg
+│       └── galeria_04.jpg
+├── README.md
+├── tailwind.config.ts
+└── tsconfig.json
+
+21 directories, 38 files
+
+#+end_src
+** Conexion a MongoDB lib/mongodb.ts
+#+begin_src js
+// lib/mongodb.ts
+import mongoose from "mongoose";
+
+const MONGODB_URI = process.env.MONGODB_URI;
+
+if (!MONGODB_URI) {
+  throw new Error(
+    "MONGODB_URI no está definida en .env.local"
+  );
+}
+
+export async function conectarDB() {
+  if (mongoose.connection.readyState >= 1) {
+    return;
+  }
+
+  await mongoose.connect(MONGODB_URI);
+}
+#+end_src
+** models
+*** Cliente.ts
+#+begin_src js
+// models/Cliente.ts
+import mongoose, {
+    Schema,
+    model,
+    models
+} from "mongoose";
+
+const ClienteSchema = new Schema({
+    nombre: {
+        type: String,
+        required: true,
+    },
+
+    horario: {
+        type: Schema.Types.ObjectId,
+        ref: "Horario",
+        required: true,
+    },
+});
+
+export default models.Cliente || model("Cliente", ClienteSchema);
+#+end_src
+*** Horario.ts
+#+begin_src js
+// models/Horario.ts
+import mongoose, { Schema, model, models } from "mongoose";
+
+const HorarioSchema = new Schema(
+  {
+    dia: {
+      type: String,
+      required: true,
+    },
+    hora: {
+      type: String,
+      required: true,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+export default models.Horario || model("Horario", HorarioSchema);
+#+end_src
+** components
+*** clientes
+**** FormularioCliente.tsx
+Componente formulario reutilizable que va a ser usado tanto para crear o editar un cliente
+#+begin_src js
+// components/clientes/FormularioCliente.tsx
+import Horario from "@/models/Horario";
+import { conectarDB } from "@/lib/mongodb";
+
+export default async function FormularioCliente({
+    cliente,
+    action,
+}: {
+    cliente?: any;
+    action: any;
+}) {
+    await conectarDB();
+
+    const horarios = await Horario.find().lean();
+
+    return (
+        <form action={action}>
+            <div className="mb-3">
+                <label>
+                    Nombre
+                </label>
+
+                <input
+                    name="nombre"
+                    defaultValue={cliente?.nombre}
+                    className="form-control"
+                    required
+                />
+            </div>
+
+            <div className="mb-3">
+                <label>
+                    Horario
+                </label>
+
+                <select
+                    name="horario"
+                    defaultValue={cliente?.horario?._id}
+                    className="form-select"
+                    required
+                >
+                    <option value="">
+                        Seleccione
+                    </option>
+
+                    {horarios.map((h: any) => (
+                        <option
+                            key={h._id}
+                            value={h._id}
+                        >
+                            {h.dia} - {h.hora}
+                        </option>
+                    ))}
+                </select>
+            </div>
+
+            <button className="btn btn-success">
+                Guardar
+            </button>
+        </form>
+    );
+}
+#+end_src
+*** horarios
+**** BotonEliminar.tsx
+Creamos el client component que consiste en un boton para poder enviar la solicitud de eliminar un horario a la respectiva ruta API
+#+begin_src js
+// components/horarios/BotonEliminar.tsx
+"use client";
+
+import { useRouter } from "next/navigation";
+
+export default function BotonEliminar({
+  id,
+}: {
+  id: string;
+}) {
+  const router = useRouter();
+
+  async function eliminar() {
+    if (!confirm("¿Eliminar horario?")) {
+      return;
+    }
+
+    await fetch(`/api/horarios/${id}`, {
+      method: "DELETE",
+    });
+
+    router.refresh();
+  }
+
+  return (
+    <button
+      onClick={eliminar}
+      className="btn btn-danger btn-sm"
+    >
+      Eliminar
+    </button>
+  );
+}
+#+end_src
+**** FormularioHorario
+client component usado para enviar una solicitud fetch a las rutas de la API para guardar o editar un horario.
+#+begin_src js
+// components/horarios/FormularioHorario.tsx
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+export default function FormularioHorario({
+  horario,
+}: {
+  horario?: any;
+}) {
+  const router = useRouter();
+
+  const [dia, setDia] = useState(
+    horario?.dia || ""
+  );
+
+  const [hora, setHora] = useState(
+    horario?.hora || ""
+  );
+
+  async function guardar(e: React.FormEvent) {
+    e.preventDefault();
+
+    if (horario) {
+      await fetch(`/api/horarios/${horario._id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          dia,
+          hora,
+        }),
+      });
+    } else {
+      await fetch("/api/horarios", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          dia,
+          hora,
+        }),
+      });
+    }
+
+    router.push("/horarios");
+    router.refresh();
+  }
+
+  return (
+    <form onSubmit={guardar}>
+      <div className="mb-3">
+        <label className="form-label">
+          Día
+        </label>
+
+        <input
+          className="form-control"
+          value={dia}
+          onChange={(e) =>
+            setDia(e.target.value)
+          }
+          required
+        />
+      </div>
+
+      <div className="mb-3">
+        <label className="form-label">
+          Hora
+        </label>
+
+        <input
+          type="time"
+          className="form-control"
+          value={hora}
+          onChange={(e) =>
+            setHora(e.target.value)
+          }
+          required
+        />
+      </div>
+
+      <button className="btn btn-success">
+        Guardar
+      </button>
+    </form>
+  );
+}
+#+end_src
+** app
+*** clientes
+Consumo de la base de datos por medio de Server Actions
+Las Server Actions en Next.js son funciones que se ejecutan directamente en el servidor, pero que puedes invocar desde componentes React como si fueran funciones normales.
+Fueron introducidas para evitar tener que crear una API REST o endpoints manuales para operaciones sencillas
+
++ CRUDs simples porque elimina bastante código repetitivo de APIs REST
+#+begin_src txt
+Formulario
+   ↓
+Server Action
+   ↓
+MongoDB
+#+end_src
+**** actions.ts
+Aquí es donde estan las acciones del CRUD - Es el equivalente a controllers
+#+begin_src js
+// app/clientes/actions.ts
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+
+import Cliente from "@/models/Cliente";
+import { conectarDB } from "@/lib/mongodb";
+
+export async function crearCliente(
+    formData: FormData
+) {
+    await conectarDB();
+
+    const nombre = formData.get("nombre");
+    const horario = formData.get("horario");
+
+    await Cliente.create({
+        nombre,
+        horario,
+    });
+
+    revalidatePath("/clientes");
+    redirect("/clientes");
+}
+
+export async function actualizarCliente(
+    id: string,
+    formData: FormData
+) {
+    await conectarDB();
+
+    await Cliente.findByIdAndUpdate(id, {
+        nombre: formData.get("nombre"),
+        horario: formData.get("horario"),
+    });
+
+    revalidatePath("/clientes");
+    redirect("/clientes");
+}
+
+export async function eliminarCliente(
+    formData: FormData
+) {
+    await conectarDB();
+
+    const id = formData.get("id");
+
+    await Cliente.findByIdAndDelete(id);
+
+    revalidatePath("/clientes");
+}
+#+end_src
+**** page.tsx
+Es el index de clientes, muestra la tabla y hace uso de la funcion de conectar a la base de datos para conseguir a los clientes, ademas de la action de eliminarCliente para asi darle la funcionalidad al boton de eliminar un cliente
+#+begin_src js
+// app/clientes/page.tsx
+import Link from "next/link";
+
+import Cliente from "@/models/Cliente";
+import { conectarDB } from "@/lib/mongodb";
+
+import { eliminarCliente } from "./actions";
+
+export default async function ClientesPage() {
+    await conectarDB();
+
+    const clientes = await Cliente.find()
+        .populate("horario")
+        .lean();
+
+    return (
+        <section className="container py-5">
+            <div className="d-flex justify-content-between mb-4">
+                <h1>Clientes</h1>
+
+                <Link
+                    href="/clientes/nuevo"
+                    className="btn btn-primary h-50"
+                >
+                    Nuevo Cliente
+                </Link>
+            </div>
+
+            <table className="table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Horario</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {clientes.map((c: any) => (
+                        <tr key={c._id}>
+                            <td>{c.nombre}</td>
+
+                            <td>
+                                {c.horario.dia} {c.horario.hora}
+                            </td>
+
+                            <td className="d-flex gap-2">
+                                <Link
+                                    href={`/clientes/editar/${c._id}`}
+                                    className="btn btn-warning btn-sm me-2"
+                                >
+                                    Editar
+                                </Link>
+
+                                <form action={eliminarCliente}>
+                                    <input
+                                        type="hidden"
+                                        name="id"
+                                        value={c._id.toString()}
+                                    />
+
+                                    <button className="btn btn-danger btn-sm">
+                                        Eliminar
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </section>
+    );
+}
+#+end_src
+**** nuevo
+***** page.tsx
+Carga el componente del formulario y la action para crear un cliente
+#+begin_src js
+// app/clientes/nuevo/page.tsx
+import FormularioCliente from "@/components/clientes/FormularioCliente";
+
+import { crearCliente } from "../actions";
+
+export default function NuevoClientePage() {
+    return (
+        <section className="container py-5">
+            <h1>Nuevo Cliente</h1>
+
+            <FormularioCliente
+                action={crearCliente}
+            />
+        </section>
+    );
+}
+#+end_src
+**** editar
+***** [id]
+****** page.tsx
+Carga el cliente, el componente formulario de cliente y junto con la accion de Actualizar cliente cargado con el id de la url. Tambien hace uso de la funcion de conexion para conseguir al cliente con ese id.
+Al componente formulario se le pasa la informacion del cliente y la action form para realizar el update
+#+begin_src js
+// app/clientes/editar/[id]/page.tsx
+import FormularioCliente from "@/components/clientes/FormularioCliente";
+
+import Cliente from "@/models/Cliente";
+import { conectarDB } from "@/lib/mongodb";
+
+import { actualizarCliente } from "../../actions";
+
+export default async function EditarClientePage({
+    params,
+}: {
+    params: { id: string };
+}) {
+
+    await conectarDB();
+
+    const cliente = await Cliente.findById(
+        params.id
+    ).populate("horario");
+
+    const action = actualizarCliente.bind(
+        null,
+        params.id
+    );
+
+    return (
+        <section className="container py-5">
+            <h1>Editar Cliente</h1>
+
+            <FormularioCliente
+                cliente={cliente}
+                action={action}
+            />
+        </section>
+    );
+}
+#+end_src
+*** horarios
+Consumo de la base de datos por medio de una API en Next.js
+Sin server actions el usuario debe consumir los datos de una API Route mediante el uso de fetch
+#+begin_src txt
+Página
+   ↓
+fetch()
+   ↓
+API Route
+   ↓
+MongoDB
+#+end_src
+**** page.tsx
+#+begin_src js
+/* app/horarios/page.tsx */
+import Link from "next/link";
+import BotonEliminar from "@/components/horarios/BotonEliminar";
+
+async function obtenerHorarios() {
+    const res = await fetch(
+        "http://localhost:3000/api/horarios",
+        {
+            cache: "no-store",
+        },
+    );
+
+    return res.json();
+}
+
+export default async function HorariosPage() {
+    const horarios = await obtenerHorarios();
+
+    return (
+        <section className="container py-5">
+            <div className="d-flex justify-content-between mb-4">
+                <h1>Horarios</h1>
+
+                <Link
+                    href="/horarios/nuevo"
+                    className="btn btn-primary h-50"
+                >
+                    Nuevo Horario
+                </Link>
+            </div>
+
+            <table className="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Día</th>
+                        <th>Hora</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {horarios.map((h: any) => (
+                        <tr key={h._id}>
+                            <td>{h.dia}</td>
+                            <td>{h.hora}</td>
+
+                            <td>
+                                <Link
+                                    href={`/horarios/editar/${h._id}`}
+                                    className="btn btn-warning btn-sm me-2"
+                                >
+                                    Editar
+                                </Link>
+
+                                <BotonEliminar id={h._id} />
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </section>
+    );
+}
+#+end_src
+**** nuevo
+***** page.tsx
+Vista para crear un horario
+#+begin_src js
+/* app/horarios/nuevo/page.tsx */
+import FormularioHorario from "@/components/horarios/FormularioHorario";
+
+export default function NuevoHorarioPage() {
+  return (
+    <section className="container py-5">
+      <h1>Nuevo Horario</h1>
+
+      <FormularioHorario />
+    </section>
+  );
+}
+#+end_src
+**** editar
+***** [id]
+****** page.tsx
+Vista para editar un horario
+#+begin_src js
+/* app/horarios/editar/[id]/page.tsx */
+import FormularioHorario from "@/components/horarios/FormularioHorario";
+
+async function obtenerHorario(id: string) {
+  const res = await fetch(
+    `http://localhost:3000/api/horarios/${id}`,
+    {
+      cache: "no-store",
+    }
+  );
+
+  return res.json();
+}
+
+export default async function EditarHorarioPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+
+  const horario = await obtenerHorario(id);
+
+  return (
+    <section className="container py-5">
+      <h1>Editar Horario</h1>
+
+      <FormularioHorario horario={horario} />
+    </section>
+  );
+}
+#+end_src
+*** api
+**** horarios
+***** route.ts
+Rutas para ver todos los horarios y para crear un horario
+#+begin_src js
+// app/api/horarios/route.ts
+import { NextResponse } from "next/server";
+import { conectarDB } from "@/lib/mongodb";
+import Horario from "@/models/Horario";
+
+export async function GET() {
+  await conectarDB();
+
+  const horarios = await Horario.find().sort({
+    dia: 1,
+    hora: 1,
+  });
+
+  return NextResponse.json(horarios);
+}
+
+export async function POST(req: Request) {
+  await conectarDB();
+
+  const body = await req.json();
+
+  const horario = await Horario.create({
+    dia: body.dia,
+    hora: body.hora,
+  });
+
+  return NextResponse.json(horario);
+}
+#+end_src
+***** [id]
+****** route.ts
+Rutas para leer, actualizar, o eliminar un horario en especifico
+#+begin_src js
+// api/horarios/[id]/route.ts
+import { NextResponse } from "next/server";
+import { conectarDB } from "@/lib/mongodb";
+import Horario from "@/models/Horario";
+
+export async function GET(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  await conectarDB();
+
+  const { id } = await params;
+
+  const horario = await Horario.findById(id);
+
+  return NextResponse.json(horario);
+}
+
+export async function PUT(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  await conectarDB();
+
+  const { id } = await params;
+
+  const body = await req.json();
+
+  const horario = await Horario.findByIdAndUpdate(
+    id,
+    body,
+    { new: true }
+  );
+
+  return NextResponse.json(horario);
+}
+
+export async function DELETE(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  await conectarDB();
+
+  const { id } = await params;
+
+  await Horario.findByIdAndDelete(id);
+
+  return NextResponse.json({
+    mensaje: "Horario eliminado",
+  });
+}
+#+end_src
+** Correr la Aplicación
+En caso de haber detenido la aplicación, vuelva a iniciarla
+#+begin_src bash
+pnpm run dev
+#+end_src
