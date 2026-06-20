@@ -1,0 +1,2294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-06-19 vie 22:49 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Investigando Next</title>
+<meta name="author" content="Alejandro Salazar y Angelin Aguilar" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Investigando Next</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org8d4608d">1. Investigación aplicada</a>
+<ul>
+<li><a href="#org796538a">1.1. Cover</a></li>
+<li><a href="#org8bc8df0">1.2. Descripción</a></li>
+<li><a href="#org1287ce7">1.3. Curso</a></li>
+<li><a href="#org2becebc">1.4. Profesor</a></li>
+<li><a href="#org10bd203">1.5. Estudiantes</a></li>
+<li><a href="#orgac81e2e">1.6. Ciclo</a></li>
+</ul>
+</li>
+<li><a href="#orgf1eb875">2. Inicio proyecto</a>
+<ul>
+<li><a href="#orgf26985d">2.1. Beneficios de PNPM sobre NPM</a>
+<ul>
+<li><a href="#org722407c">2.1.1. Menor consumo de espacio en disco</a></li>
+<li><a href="#orgb02eec6">2.1.2. Instalaciones más rápidas</a></li>
+<li><a href="#org5e3a1c0">2.1.3. Dependencias más estrictas</a></li>
+<li><a href="#org36fdff9">2.1.4. Mejor soporte para monorepos</a></li>
+<li><a href="#orge7c8326">2.1.5. Menor tráfico de red</a></li>
+<li><a href="#orge43889b">2.1.6. Bloqueo de versiones más confiable</a></li>
+<li><a href="#orge4193c2">2.1.7. Comandos similares a npm</a></li>
+<li><a href="#org2a71209">2.1.8. Excelente integración con proyectos modernos</a></li>
+</ul>
+</li>
+<li><a href="#orgdb73286">2.2. PNPM</a></li>
+<li><a href="#org14f66eb">2.3. NPM</a></li>
+</ul>
+</li>
+<li><a href="#org22f207f">3. .env</a>
+<ul>
+<li><a href="#org73e8283">3.1. Crear archivo de .env</a></li>
+</ul>
+</li>
+<li><a href="#org7ef43c9">4. Modificar tailwind.config.ts</a></li>
+<li><a href="#org13315f6">5. CSS - app/globals.css</a></li>
+<li><a href="#org027cd90">6. Parte I - Landing Page</a>
+<ul>
+<li><a href="#orgd9e0787">6.1. Crear una carpeta public para imagenes</a></li>
+<li><a href="#org407ebf4">6.2. Componentes</a>
+<ul>
+<li><a href="#orgf3f39b8">6.2.1. Tipos de Componentes</a></li>
+<li><a href="#org778ea46">6.2.2. Crear la carpeta components para los componentes reutilizables</a></li>
+<li><a href="#org98646d3">6.2.3. components/Navbar.tsx</a></li>
+<li><a href="#org14fed7b">6.2.4. components/Footer.tsx</a></li>
+<li><a href="#orgbfb5ad8">6.2.5. components/BootstrapCarousel.tsx</a></li>
+</ul>
+</li>
+<li><a href="#org6651afa">6.3. app/layout.tsx</a></li>
+<li><a href="#orgda91c8b">6.4. Archivos Reservados en Next</a>
+<ul>
+<li><a href="#org72a07c7">6.4.1. Imagen de archivos reservados</a></li>
+<li><a href="#orgd693028">6.4.2. layout (app/layout.tsx)</a></li>
+<li><a href="#org426b1d1">6.4.3. page (app/page.tsx)</a></li>
+<li><a href="#orgf31f40b">6.4.4. loading</a></li>
+<li><a href="#org0c5536e">6.4.5. not-found</a></li>
+<li><a href="#org9c154bc">6.4.6. error</a></li>
+<li><a href="#org50fc253">6.4.7. route</a></li>
+</ul>
+</li>
+<li><a href="#org1259f54">6.5. app/page.tsx</a></li>
+<li><a href="#orgc5b0d1e">6.6. Correr la Aplicación</a></li>
+</ul>
+</li>
+<li><a href="#orgd75a5ee">7. Parte II - CRUD</a>
+<ul>
+<li><a href="#org79e8bcc">7.1. Estructura carpetas</a></li>
+<li><a href="#org0aea070">7.2. Diagrama de como debería de verse</a></li>
+<li><a href="#org7e09b05">7.3. Conexion a MongoDB lib/mongodb.ts</a></li>
+<li><a href="#orgf2c6b4b">7.4. models</a>
+<ul>
+<li><a href="#orgc3ea387">7.4.1. Cliente.ts</a></li>
+<li><a href="#org70cd451">7.4.2. Horario.ts</a></li>
+</ul>
+</li>
+<li><a href="#orge3b2d7a">7.5. components</a>
+<ul>
+<li><a href="#org5b7ff5c">7.5.1. clientes</a></li>
+<li><a href="#org598f5c4">7.5.2. horarios</a></li>
+</ul>
+</li>
+<li><a href="#org48c12bb">7.6. app</a>
+<ul>
+<li><a href="#org9c221eb">7.6.1. clientes</a></li>
+<li><a href="#org1826211">7.6.2. horarios</a></li>
+<li><a href="#orge74d025">7.6.3. api</a></li>
+</ul>
+</li>
+<li><a href="#org0930e62">7.7. Correr la Aplicación</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8d4608d" class="outline-2">
+<h2 id="org8d4608d"><span class="section-number-2">1.</span> Investigación aplicada</h2>
+<div class="outline-text-2" id="text-1">
+</div>
+<div id="outline-container-org796538a" class="outline-3">
+<h3 id="org796538a"><span class="section-number-3">1.1.</span> Cover</h3>
+<div class="outline-text-3" id="text-1-1">
+<p align="center"><img src="https://drive.google.com/file/d/14LLgP0VKJaSKwyGk9F8-Rjt3ufOmd-8y/view?usp=drive_link" /></p>
+<p>
+<a href="https://drive.google.com/file/d/14LLgP0VKJaSKwyGk9F8-Rjt3ufOmd-8y/view?usp=drive_link">UCR</a>
+</p>
+</div>
+</div>
+<div id="outline-container-org8bc8df0" class="outline-3">
+<h3 id="org8bc8df0"><span class="section-number-3">1.2.</span> Descripción</h3>
+<div class="outline-text-3" id="text-1-2">
+<p>
+Implementación de un Sitio Web dinámico con Next.js
+</p>
+</div>
+</div>
+<div id="outline-container-org1287ce7" class="outline-3">
+<h3 id="org1287ce7"><span class="section-number-3">1.3.</span> Curso</h3>
+<div class="outline-text-3" id="text-1-3">
+<p>
+IF-4101 Lenguajes para Aplicaciones Comerciales
+</p>
+</div>
+</div>
+<div id="outline-container-org2becebc" class="outline-3">
+<h3 id="org2becebc"><span class="section-number-3">1.4.</span> Profesor</h3>
+<div class="outline-text-3" id="text-1-4">
+<p>
+Mauricio Argüello Solano.
+</p>
+</div>
+</div>
+<div id="outline-container-org10bd203" class="outline-3">
+<h3 id="org10bd203"><span class="section-number-3">1.5.</span> Estudiantes</h3>
+<div class="outline-text-3" id="text-1-5">
+<ul class="org-ul">
+<li>Roger Alejandro Salazar Castro B15980</li>
+<li>Angelin Aguilar Miranda C30132</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgac81e2e" class="outline-3">
+<h3 id="orgac81e2e"><span class="section-number-3">1.6.</span> Ciclo</h3>
+<div class="outline-text-3" id="text-1-6">
+<p>
+I Ciclo del 2026
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf1eb875" class="outline-2">
+<h2 id="orgf1eb875"><span class="section-number-2">2.</span> Inicio proyecto</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-orgf26985d" class="outline-3">
+<h3 id="orgf26985d"><span class="section-number-3">2.1.</span> Beneficios de PNPM sobre NPM</h3>
+<div class="outline-text-3" id="text-2-1">
+</div>
+<div id="outline-container-org722407c" class="outline-4">
+<h4 id="org722407c"><span class="section-number-4">2.1.1.</span> Menor consumo de espacio en disco</h4>
+<div class="outline-text-4" id="text-2-1-1">
+<p>
+Mantiene una caché global y reutiliza archivos mediante enlaces duros (hard links) en lugar de duplicarlos en cada proyecto.
+</p>
+</div>
+</div>
+<div id="outline-container-orgb02eec6" class="outline-4">
+<h4 id="orgb02eec6"><span class="section-number-4">2.1.2.</span> Instalaciones más rápidas</h4>
+<div class="outline-text-4" id="text-2-1-2">
+<p>
+Al reutilizar paquetes ya descargados, muchas instalaciones son considerablemente más rápidas que con npm.
+</p>
+</div>
+</div>
+<div id="outline-container-org5e3a1c0" class="outline-4">
+<h4 id="org5e3a1c0"><span class="section-number-4">2.1.3.</span> Dependencias más estrictas</h4>
+<div class="outline-text-4" id="text-2-1-3">
+<p>
+Evita que un paquete acceda accidentalmente a dependencias que no declaró en su package.json, ayudando a detectar errores de configuración.
+</p>
+</div>
+</div>
+<div id="outline-container-org36fdff9" class="outline-4">
+<h4 id="org36fdff9"><span class="section-number-4">2.1.4.</span> Mejor soporte para monorepos</h4>
+<div class="outline-text-4" id="text-2-1-4">
+<p>
+Los workspaces de pnpm son considerados por muchos más eficientes y fáciles de administrar que los de npm.
+</p>
+</div>
+</div>
+<div id="outline-container-orge7c8326" class="outline-4">
+<h4 id="orge7c8326"><span class="section-number-4">2.1.5.</span> Menor tráfico de red</h4>
+<div class="outline-text-4" id="text-2-1-5">
+<p>
+Los paquetes descargados una vez pueden reutilizarse en múltiples proyectos.
+</p>
+</div>
+</div>
+<div id="outline-container-orge43889b" class="outline-4">
+<h4 id="orge43889b"><span class="section-number-4">2.1.6.</span> Bloqueo de versiones más confiable</h4>
+<div class="outline-text-4" id="text-2-1-6">
+<p>
+El archivo pnpm-lock.yaml suele producir instalaciones muy reproducibles entre diferentes máquinas.
+</p>
+</div>
+</div>
+<div id="outline-container-orge4193c2" class="outline-4">
+<h4 id="orge4193c2"><span class="section-number-4">2.1.7.</span> Comandos similares a npm</h4>
+<div class="outline-text-4" id="text-2-1-7">
+<p>
+La curva de aprendizaje es baja:
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">npm install      -&gt; pnpm install
+npm run dev      -&gt; pnpm dev
+npm install pkg  -&gt; pnpm add pkg
+npm uninstall    -&gt; pnpm remove
+npx comando      -&gt; pnpm dlx comando
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org2a71209" class="outline-4">
+<h4 id="org2a71209"><span class="section-number-4">2.1.8.</span> Excelente integración con proyectos modernos</h4>
+<div class="outline-text-4" id="text-2-1-8">
+<p>
+Funciona muy bien con Next.js, React, Vue, Angular, Astro, Turborepo y Nx.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgdb73286" class="outline-3">
+<h3 id="orgdb73286"><span class="section-number-3">2.2.</span> PNPM</h3>
+<div class="outline-text-3" id="text-2-2">
+<div class="org-src-container">
+<pre class="src src-bash">pnpm dlx create-next-app@14 mi-app
+<span style="color: #9aedfe;">cd</span> mi-app
+pnpm approve-builds
+pnpm install
+pnpm add bootstrap
+pnpm add mongoose
+pnpm add -D @types/mongoose
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org14f66eb" class="outline-3">
+<h3 id="org14f66eb"><span class="section-number-3">2.3.</span> NPM</h3>
+<div class="outline-text-3" id="text-2-3">
+<p>
+Viene por defecto, pero por cuestiones de seguridad se recomienda mejor usar PNPM
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">npx create-next-app@14 mi-app
+npm install
+npm install bootstrap
+npm install mongoose
+npm install --save-dev @types/mongoose
+</pre>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org22f207f" class="outline-2">
+<h2 id="org22f207f"><span class="section-number-2">3.</span> .env</h2>
+<div class="outline-text-2" id="text-3">
+<p>
+Documento en el cual se agregan las variables de entorno, en este caso lo usaremos para agregar el string de conexión de la base de datos
+</p>
+</div>
+<div id="outline-container-org73e8283" class="outline-3">
+<h3 id="org73e8283"><span class="section-number-3">3.1.</span> Crear archivo de .env</h3>
+<div class="outline-text-3" id="text-3-1">
+<p>
+Importante modificar el valor según el stringo de conexión que se les muestra en MongoDB Compass
+</p>
+<div class="org-src-container">
+<pre class="src src-bash"><span style="color: #9aedfe;">echo</span> <span style="color: #ff5c57;">MONGODB_URI</span>=mongodb://root:root@localhost:27017/ejemploNext?<span style="color: #ff5c57;">authSource</span>=admin &gt; .env.local
+</pre>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org7ef43c9" class="outline-2">
+<h2 id="org7ef43c9"><span class="section-number-2">4.</span> Modificar tailwind.config.ts</h2>
+<div class="outline-text-2" id="text-4">
+<p>
+Archivo de configuración para importar tailwindcss en caso de que fueran a utilizarlo
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #ffb86c; font-style: italic;">import</span> type { Config } from <span style="color: #f3f99d;">"tailwindcss"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">config</span>: Config = {
+<span style="color: #400c435655c8;"> </span> content: [
+<span style="color: #400c435655c8;"> </span>   <span style="color: #f3f99d;">"./pages/**/*.{js,ts,jsx,tsx,mdx}"</span>,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #f3f99d;">"./components/**/*.{js,ts,jsx,tsx,mdx}"</span>,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #f3f99d;">"./app/**/*.{js,ts,jsx,tsx,mdx}"</span>,
+<span style="color: #400c435655c8;"> </span> ],
+<span style="color: #400c435655c8;"> </span> theme: {
+<span style="color: #400c435655c8;"> </span>   extend: {
+ 
+<span style="color: #400c435655c8;"> </span>   },
+<span style="color: #400c435655c8;"> </span> },
+<span style="color: #400c435655c8;"> </span> plugins: [],
+};
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> config;
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org13315f6" class="outline-2">
+<h2 id="org13315f6"><span class="section-number-2">5.</span> CSS - app/globals.css</h2>
+<div class="outline-text-2" id="text-5">
+<p>
+Estilos globales que van  a ser usados por nuestra pequeña aplicación
+</p>
+<div class="org-src-container">
+<pre class="src src-css"><span style="color: #ff6ac1;">@tailwind</span> base;
+<span style="color: #ff6ac1;">@tailwind</span> components;
+<span style="color: #ff6ac1;">@tailwind</span> utilities;
+
+<span style="color: #606580; font-style: italic;">/* </span><span style="color: #606580; font-style: italic;">styles.css</span><span style="color: #606580; font-style: italic;"> */</span>
+<span style="color: #57c7ff;">:root</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #606580; font-style: italic;">/* </span><span style="color: #606580; font-style: italic;">Fuentes</span><span style="color: #606580; font-style: italic;"> */</span>
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--fuente-headings</span>: <span style="color: #f3f99d;">'Inter'</span>, sans-serif;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--fuente-textos</span>: <span style="color: #f3f99d;">'Open Sans'</span>, sans-serif;
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #606580; font-style: italic;">/* </span><span style="color: #606580; font-style: italic;">Breakpoints</span><span style="color: #606580; font-style: italic;"> */</span>
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--telefono</span>: 480px;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--tablet</span>: 768px;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--desktop</span>: 1024px;
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #606580; font-style: italic;">/* </span><span style="color: #606580; font-style: italic;">Colores</span><span style="color: #606580; font-style: italic;"> */</span>
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--azul</span>: <span style="color: #ffffff; background-color: #2563EB;">#2563EB</span>;
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--blanco</span>: <span style="color: #000000; background-color: #FFFFFF;">#FFFFFF</span>;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--negro</span>: <span style="color: #ffffff; background-color: #000000;">#000000</span>;
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--rojo</span>: <span style="color: #ffffff; background-color: #a90000;">rgb(169, 0, 0)</span>;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--color-barra</span>: <span style="color: #ffffff; background-color: #2a8bc5;">rgb(42, 139, 197)</span>;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--color-barra-hover</span>: <span style="color: #ffffff; background-color: #2a78c5;">rgb(42, 120, 197)</span>;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--rojo-hover</span>: <span style="color: #ffffff; background-color: #820000;">rgb(130, 0, 0)</span>;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--verde</span>: <span style="color: #ffffff; background-color: #007800;">rgb(0, 120, 0)</span>;
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ff5c57;">--separacion</span>: 5rem;
+}
+
+<span style="color: #57c7ff;">html</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">font-size</span>: 62.5%;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">box-sizing</span>: border-box;
+}
+
+<span style="color: #57c7ff;">*, *::before, *::after</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">box-sizing</span>: inherit;
+}
+
+<span style="color: #57c7ff;">body</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">font-family</span>: var(<span style="color: #ff5c57;">--fuente-textos</span>);
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">font-size</span>: 2rem;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">line-height</span>: 1.8;
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">display</span>: flex;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">flex-direction</span>: column;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">min-height</span>: 100vh;
+ 
+}
+
+<span style="color: #ff6ac1;">@media</span> (min-width: 768px) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #57c7ff;">body</span> {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">height</span>: 100%;
+<span style="color: #400c435655c8;"> </span> }
+}
+
+<span style="color: #57c7ff;">html,</span>
+<span style="color: #57c7ff;">body</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">height</span>: 100%;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">margin</span>: 0;
+}
+
+<span style="color: #57c7ff;">header,</span>
+<span style="color: #57c7ff;">footer</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">flex</span>: 0 0 auto;
+}
+
+<span style="color: #57c7ff;">body main</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">flex</span>: 1 0 auto;
+}
+
+<span style="color: #57c7ff;">p</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">color</span>: var(<span style="color: #ff5c57;">--negro</span>);
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">font-size</span>: 2rem;
+}
+
+<span style="color: #57c7ff;">h1, h2, h3</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">font-family</span>: var(<span style="color: #ff5c57;">--fuente-headings</span>);
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">margin</span>: calc(var(<span style="color: #ff5c57;">--separacion</span>) / 2) 0;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">font-weight</span>: 300;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">text-align</span>: center;
+}
+
+<span style="color: #57c7ff;">h1</span> { <span style="color: #ffb86c; font-style: italic;">font-size</span>: 3.8rem; }
+<span style="color: #57c7ff;">h2</span> { <span style="color: #ffb86c; font-style: italic;">font-size</span>: 3.4rem; }
+<span style="color: #57c7ff;">h3</span> { <span style="color: #ffb86c; font-style: italic;">font-size</span>: 3rem; }
+<span style="color: #57c7ff;">h4</span> { <span style="color: #ffb86c; font-style: italic;">font-size</span>: 2.6rem; }
+
+<span style="color: #57c7ff;">.contenedor</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">width</span>: 95%;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">max-width</span>: 120rem;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">margin</span>: 0 auto;
+}
+
+<span style="color: #57c7ff;">a</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">text-decoration</span>: none;
+}
+
+<span style="color: #57c7ff;">a, button, .btn</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">font-size</span>: 2rem;
+}
+
+<span style="color: #57c7ff;">li</span> {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">list-style</span>: none;
+}
+
+
+<span style="color: #57c7ff;">img,</span>
+<span style="color: #57c7ff;">picture</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">width</span>: 100%;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">height</span>: auto;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">display</span>: block;
+}
+
+<span style="color: #57c7ff;">.form-control,</span>
+<span style="color: #57c7ff;">.form-select</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">font-size</span>: 2rem;
+}
+
+<span style="color: #57c7ff;">.pd-y-extra</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">padding-top</span>: 5rem;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">padding-bottom</span>: 10rem;
+}
+
+<span style="color: #57c7ff;">.pd-b-extra</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">padding-bottom</span>: 5rem;
+}
+
+<span style="color: #57c7ff;">.btn</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">padding</span>: .5rem 1rem;
+}
+
+<span style="color: #57c7ff;">.navbar</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">background-color</span>: var(<span style="color: #ff5c57;">--color-barra</span>);
+}
+
+<span style="color: #57c7ff;">.navbar_titulo</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">font-weight</span>: bold;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">color</span>: var(<span style="color: #ff5c57;">--blanco</span>);
+}
+
+<span style="color: #57c7ff;">.navbar_titulo_span</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">display</span>: block;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">font-size</span>: 2.3rem;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">color</span>: var(<span style="color: #ff5c57;">--blanco</span>);
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">font-weight</span>: bold;
+}
+
+<span style="color: #57c7ff;">.navbar_ul</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">flex</span>: 1;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">padding-left</span>: 0;
+}
+
+<span style="color: #ff6ac1;">@media</span> (min-width: 768px) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #57c7ff;">.navbar_ul</span> {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">display</span>: flex;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">justify-content</span>: space-between;
+<span style="color: #400c435655c8;"> </span> }
+}
+
+<span style="color: #57c7ff;">.navbar_li,</span>
+<span style="color: #57c7ff;">.navbar_a</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">display</span>: block;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">padding</span>: 0.5rem 1rem;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">color</span>: var(<span style="color: #ff5c57;">--blanco</span>);
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">text-align</span>: center;
+}
+
+<span style="color: #57c7ff;">.navbar_li:hover,</span>
+<span style="color: #57c7ff;">.navbar_a:hover</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">background-color</span>: var(<span style="color: #ff5c57;">--azul</span>);
+}
+
+<span style="color: #57c7ff;">.footer</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">background</span>: var(<span style="color: #ff5c57;">--negro</span>);
+}
+
+<span style="color: #57c7ff;">.footer_texto</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">padding</span>: 2rem;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">color</span>: var(<span style="color: #ff5c57;">--blanco</span>);
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">text-align</span>: center;
+}
+
+<span style="color: #57c7ff;">.hero_texto</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">font-size</span>: 1.8rem;
+}
+
+<span style="color: #57c7ff;">.carousel</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">max-width</span>: 1200px;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">margin</span>: 0 auto;
+}
+
+<span style="color: #57c7ff;">.carousel-caption</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">background-color</span>: <span style="color: #ffffff; background-color: #000000;">rgb(0 0 0 / 0.7)</span>;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">border-radius</span>: 2rem;
+}
+
+<span style="color: #57c7ff;">.carousel-caption p</span>{
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">color</span>: var(<span style="color: #ff5c57;">--blanco</span>);
+}
+
+<span style="color: #57c7ff;">.carousel-inner</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">height</span>: 500px;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">overflow</span>: hidden;
+}
+
+<span style="color: #57c7ff;">.carousel-item</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">height</span>: 100%;                 <span style="color: #606580; font-style: italic;">/* </span><span style="color: #606580; font-style: italic;">que ocupe toda la altura del .carousel-inner</span><span style="color: #606580; font-style: italic;"> */</span>
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">position</span>: relative;           <span style="color: #606580; font-style: italic;">/* </span><span style="color: #606580; font-style: italic;">para posicionar la imagen</span><span style="color: #606580; font-style: italic;"> */</span>
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">object-fit</span>: cover;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">object-position</span>: center center;
+}
+
+<span style="color: #57c7ff;">.carousel-image</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">width</span>: 100%;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">height</span>: 500px;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">object-fit</span>: cover;
+}
+
+<span style="color: #ff6ac1;">@media</span> (max-width: 768px) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #57c7ff;">.carousel-inner</span> {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">height</span>: 350px;
+<span style="color: #400c435655c8;"> </span> }
+}
+
+<span style="color: #ff6ac1;">@media</span> (max-width: 480px) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #57c7ff;">.carousel-inner</span> {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">height</span>: 280px;
+<span style="color: #400c435655c8;"> </span> }
+}
+
+<span style="color: #57c7ff;">.banner</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">background-repeat</span>: no-repeat;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">background-size</span>: cover;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">background-position</span>: top center;
+}
+
+<span style="color: #57c7ff;">.banner_img1</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">background-position</span>: center center;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">background-image</span>:
+<span style="color: #400c435655c8;"> </span>   linear-gradient(<span style="color: #ffffff; background-color: #000000;">rgb(0 0 0 / .4)</span> 0%, <span style="color: #ffffff; background-color: #000000;">rgb(0 0 0 / .8)</span> 100%),
+<span style="color: #400c435655c8;"> </span>   url(<span style="color: #f3f99d;">"/img/banner2.jpg"</span>);
+}
+
+<span style="color: #57c7ff;">.banner_img2</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">background-image</span>:
+<span style="color: #400c435655c8;"> </span>   linear-gradient(<span style="color: #ffffff; background-color: #000000;">rgb(0 0 0 / .4)</span> 0%, <span style="color: #ffffff; background-color: #000000;">rgb(0 0 0 / .8)</span> 100%),
+<span style="color: #400c435655c8;"> </span>   url(<span style="color: #f3f99d;">"/img/banner1.jpg"</span>);
+}
+
+<span style="color: #57c7ff;">.banner_titulo,</span>
+<span style="color: #57c7ff;">.banner_parrafo</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">color</span>: var(<span style="color: #ff5c57;">--blanco</span>);
+}
+
+<span style="color: #57c7ff;">.map-container</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">position</span>: relative;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">width</span>: 100%;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">height</span>: 0;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">padding-bottom</span>: 75%;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">overflow</span>: hidden;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">border-radius</span>: 0.5rem;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">box-shadow</span>: 0 4px 12px <span style="color: #ffffff; background-color: #000000;">rgba(0, 0, 0, 0.1)</span>;
+}
+
+<span style="color: #57c7ff;">.map-container iframe</span> {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">position</span>: absolute;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">top</span>: 0;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">left</span>: 0;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">width</span>: 100%;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">height</span>: 100%;
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">border</span>: 0;
+}
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org027cd90" class="outline-2">
+<h2 id="org027cd90"><span class="section-number-2">6.</span> Parte I - Landing Page</h2>
+<div class="outline-text-2" id="text-6">
+<p>
+Empecemos creando una simple landing page. En vez de index.html, los archivos index en NextJS se llaman page.tsx
+</p>
+</div>
+<div id="outline-container-orgd9e0787" class="outline-3">
+<h3 id="orgd9e0787"><span class="section-number-3">6.1.</span> Crear una carpeta public para imagenes</h3>
+<div class="outline-text-3" id="text-6-1">
+<p>
+Copiar las imagenes en la carpeta creada
+</p>
+<div class="org-src-container">
+<pre class="src src-bash"><span style="color: #9aedfe;">mkdir</span> -p public/img
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org407ebf4" class="outline-3">
+<h3 id="org407ebf4"><span class="section-number-3">6.2.</span> Componentes</h3>
+<div class="outline-text-3" id="text-6-2">
+<p>
+Un componente es simplemente una función de React que devuelve una parte de la interfaz gráfica (UI), lo cual facilita la reutilizacion de codigo.
+</p>
+</div>
+<div id="outline-container-orgf3f39b8" class="outline-4">
+<h4 id="orgf3f39b8"><span class="section-number-4">6.2.1.</span> Tipos de Componentes</h4>
+<div class="outline-text-4" id="text-6-2-1">
+</div>
+<ol class="org-ol">
+<li><a id="org5884b48"></a>Server Components<br />
+<div class="outline-text-5" id="text-6-2-1-1">
+<p>
+Es el tipo por defecto y se ejecuta en el servidor.
+</p>
+</div>
+<ol class="org-ol">
+<li><a id="orgfd80d11"></a>Ventajas<br />
+<div class="outline-text-6" id="text-6-2-1-1-1">
+<ul class="org-ul">
+<li>Acceso directo a la base de datos.</li>
+<li>Más rápidos para cargar.</li>
+<li>Mejor SEO.</li>
+<li>Menos JavaScript enviado al navegador.</li>
+</ul>
+</div>
+</li>
+</ol>
+</li>
+<li><a id="orgd0d51a2"></a>Client Components<br />
+<div class="outline-text-5" id="text-6-2-1-2">
+<p>
+Se ejecutan en el navegador y deben de declararse con: &ldquo;use client&rdquo;;
+</p>
+</div>
+<ol class="org-ol">
+<li><a id="orgcc635b7"></a>Utilizan<br />
+<div class="outline-text-6" id="text-6-2-1-2-1">
+<ul class="org-ul">
+<li>useState()</li>
+<li>useEffect()</li>
+<li>onClick</li>
+<li>window</li>
+<li>document</li>
+</ul>
+</div>
+</li>
+</ol>
+</li>
+</ol>
+</div>
+<div id="outline-container-org778ea46" class="outline-4">
+<h4 id="org778ea46"><span class="section-number-4">6.2.2.</span> Crear la carpeta components para los componentes reutilizables</h4>
+<div class="outline-text-4" id="text-6-2-2">
+<p>
+Copiar los archivos Navbar.tsx y Footer.tsx
+</p>
+<div class="org-src-container">
+<pre class="src src-bash"><span style="color: #9aedfe;">mkdir</span> components
+<span style="color: #9aedfe;">touch</span> components/Navbar.tsx
+<span style="color: #9aedfe;">touch</span> components/Footer.tsx
+<span style="color: #9aedfe;">touch</span> components/BootstrapCarousel.tsx
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org98646d3" class="outline-4">
+<h4 id="org98646d3"><span class="section-number-4">6.2.3.</span> components/Navbar.tsx</h4>
+<div class="outline-text-4" id="text-6-2-3">
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #ffb86c; font-style: italic;">import</span> Link from <span style="color: #f3f99d;">"next/link"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">function</span> Navbar() {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   &lt;nav className=<span style="color: #f3f99d;">"navbar"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;div className=<span style="color: #f3f99d;">"contenedor"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;h1 className=<span style="color: #f3f99d;">"navbar_titulo"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   SuperGYM
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;span className=<span style="color: #f3f99d;">"navbar_titulo_span"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> Siquirres
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/span&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;/h1&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+     
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;ul className=<span style="color: #f3f99d;">"navbar_ul"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;li className=<span style="color: #f3f99d;">"navbar_li"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Link className=<span style="color: #f3f99d;">"navbar_a"</span> href=<span style="color: #f3f99d;">"/"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> Inicio
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/Link&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;/li&gt;
+         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;li className=<span style="color: #f3f99d;">"navbar_li"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Link className=<span style="color: #f3f99d;">"navbar_a"</span> href=<span style="color: #f3f99d;">"/clientes"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> Clientes
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/Link&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;/li&gt;
+         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;li className=<span style="color: #f3f99d;">"navbar_li"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Link className=<span style="color: #f3f99d;">"navbar_a"</span> href=<span style="color: #f3f99d;">"/horarios"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> Horarios
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/Link&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;/li&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/ul&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;/div&gt;
+<span style="color: #400c435655c8;"> </span>   &lt;/nav&gt;
+<span style="color: #400c435655c8;"> </span> );
+}
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org14fed7b" class="outline-4">
+<h4 id="org14fed7b"><span class="section-number-4">6.2.4.</span> components/Footer.tsx</h4>
+<div class="outline-text-4" id="text-6-2-4">
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">function</span> Footer() {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;footer className=<span style="color: #f3f99d;">"footer"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"container"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;p className=<span style="color: #f3f99d;">"footer_texto"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &#169; 2026 - Investigacion Aplicada - Introduccion a Next.js - Alejandro - Angelin
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/p&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/footer&gt;
+<span style="color: #400c435655c8;"> </span>   );
+}
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgbfb5ad8" class="outline-4">
+<h4 id="orgbfb5ad8"><span class="section-number-4">6.2.5.</span> components/BootstrapCarousel.tsx</h4>
+<div class="outline-text-4" id="text-6-2-5">
+<p>
+Ejemplo de un Client Component
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #f3f99d;">"use client"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">import</span> { useEffect } from <span style="color: #f3f99d;">"react"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> Image from <span style="color: #f3f99d;">"next/image"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">function</span> BootstrapCarousel() {
+<span style="color: #400c435655c8;"> </span>   useEffect(() =&gt; {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">import</span>(<span style="color: #f3f99d;">"bootstrap/dist/js/bootstrap.bundle.min.js"</span>);
+<span style="color: #400c435655c8;"> </span>   }, []);
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   id=<span style="color: #f3f99d;">"carouselSiquirres"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"carousel slide"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   data-bs-ride=<span style="color: #f3f99d;">"carousel"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"carousel-indicators"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;button
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   type=<span style="color: #f3f99d;">"button"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   data-bs-target=<span style="color: #f3f99d;">"#carouselSiquirres"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   data-bs-slide-to=<span style="color: #f3f99d;">"0"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"active"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;button
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   type=<span style="color: #f3f99d;">"button"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   data-bs-target=<span style="color: #f3f99d;">"#carouselSiquirres"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   data-bs-slide-to=<span style="color: #f3f99d;">"1"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;button
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   type=<span style="color: #f3f99d;">"button"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   data-bs-target=<span style="color: #f3f99d;">"#carouselSiquirres"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   data-bs-slide-to=<span style="color: #f3f99d;">"2"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;button
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   type=<span style="color: #f3f99d;">"button"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   data-bs-target=<span style="color: #f3f99d;">"#carouselSiquirres"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   data-bs-slide-to=<span style="color: #f3f99d;">"3"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"carousel-inner"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"carousel-item active"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Image
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   src=<span style="color: #f3f99d;">"/img/galeria_01.jpg"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   alt=<span style="color: #f3f99d;">"Pesas"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   fill
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"carousel-image"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   sizes=<span style="color: #f3f99d;">"(max-width:768px) 100vw, 1200px"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+                 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"carousel-caption d-none d-md-block"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;h5&gt;Pesas&lt;/h5&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;p&gt;Disponemos de todo tipo de pesas&lt;/p&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"carousel-item"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Image
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   src=<span style="color: #f3f99d;">"/img/galeria_02.jpg"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   alt=<span style="color: #f3f99d;">"Clases"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   fill
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"carousel-image"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   sizes=<span style="color: #f3f99d;">"(max-width:768px) 100vw, 1200px"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+                 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"carousel-caption d-none d-md-block"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;h5&gt;Clases Participativas&lt;/h5&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;p&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Brindamos asesor&#237;as para realizar las correcciones
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   en la forma de ejecutar las rutinas
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/p&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"carousel-item"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Image
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   src=<span style="color: #f3f99d;">"/img/galeria_03.jpg"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   alt=<span style="color: #f3f99d;">"Cardio"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   fill
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"carousel-image"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   sizes=<span style="color: #f3f99d;">"(max-width:768px) 100vw, 1200px"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+                 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"carousel-caption d-none d-md-block"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;h5&gt;Cardio&lt;/h5&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;p&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Contamos con maquinaria especializada
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/p&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"carousel-item"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Image
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   src=<span style="color: #f3f99d;">"/img/galeria_04.jpg"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   alt=<span style="color: #f3f99d;">"Todos los niveles"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   fill
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"carousel-image"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   sizes=<span style="color: #f3f99d;">"(max-width:768px) 100vw, 1200px"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+                 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"carousel-caption d-none d-md-block"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;h5&gt;Todos los niveles&lt;/h5&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;p&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Ven e inicia en este mundo
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/p&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;button
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"carousel-control-prev"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   type=<span style="color: #f3f99d;">"button"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   data-bs-target=<span style="color: #f3f99d;">"#carouselSiquirres"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   data-bs-slide=<span style="color: #f3f99d;">"prev"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;span
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"carousel-control-prev-icon"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   aria-hidden=<span style="color: #f3f99d;">"true"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/button&gt;
+         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;button
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"carousel-control-next"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   type=<span style="color: #f3f99d;">"button"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   data-bs-target=<span style="color: #f3f99d;">"#carouselSiquirres"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   data-bs-slide=<span style="color: #f3f99d;">"next"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;span
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"carousel-control-next-icon"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   aria-hidden=<span style="color: #f3f99d;">"true"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/button&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+<span style="color: #400c435655c8;"> </span>   );
+}
+</pre>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org6651afa" class="outline-3">
+<h3 id="org6651afa"><span class="section-number-3">6.3.</span> app/layout.tsx</h3>
+<div class="outline-text-3" id="text-6-3">
+<p>
+Este es el equivalente a los layouts de las plantillas que hemos vistos en otros lenguajes de programación. Lo usamos para evitar lo duplicación de codigo. Se usa el mismo html, body, navbar y footer, de manera que solo inyectamos el contenido.
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #ffb86c; font-style: italic;">import</span> type { Metadata } from <span style="color: #f3f99d;">"next"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> <span style="color: #f3f99d;">"bootstrap/dist/css/bootstrap.min.css"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> <span style="color: #f3f99d;">"./globals.css"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">import</span> Navbar from <span style="color: #f3f99d;">"@/components/Navbar"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> Footer from <span style="color: #f3f99d;">"@/components/Footer"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">metadata</span>: Metadata = {
+<span style="color: #400c435655c8;"> </span> title: <span style="color: #f3f99d;">"Gimnasio con Next.js"</span>,
+<span style="color: #400c435655c8;"> </span> description: <span style="color: #f3f99d;">"Proyecto de investigacion, Introduccion a Next.js"</span>,
+};
+
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">function</span> RootLayout({
+<span style="color: #400c435655c8;"> </span> children,
+}: Readonly&lt;{
+<span style="color: #400c435655c8;"> </span> children: React.ReactNode;
+}&gt;) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   &lt;html lang=<span style="color: #f3f99d;">"es"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;body&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Navbar /&gt;
+     
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;main&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> {children}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/main&gt;
+     
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Footer /&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;/body&gt;
+<span style="color: #400c435655c8;"> </span>   &lt;/html&gt;
+<span style="color: #400c435655c8;"> </span> );
+}
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgda91c8b" class="outline-3">
+<h3 id="orgda91c8b"><span class="section-number-3">6.4.</span> Archivos Reservados en Next</h3>
+<div class="outline-text-3" id="text-6-4">
+<p>
+Ayudan a organizar los proyectos donde cada carpeta será una ruta. Si quiero que el proyecto tenga la ruta /products/news entonces debo de crear las carpetas respectivas carpetas de products y dentro la carpeta o archivo de news
+</p>
+<p align="center"><img src="https://drive.google.com/file/d/1gM_pJk9oPNZJGH3ulq1t33djhqZ8Dga2/view?usp=drive_link" /></p>
+<p>
+<a href="https://drive.google.com/file/d/1gM_pJk9oPNZJGH3ulq1t33djhqZ8Dga2/view?usp=drive_link">archivosReservados</a>
+</p>
+</div>
+<div id="outline-container-org72a07c7" class="outline-4">
+<h4 id="org72a07c7"><span class="section-number-4">6.4.1.</span> Imagen de archivos reservados</h4>
+<div class="outline-text-4" id="text-6-4-1">
+<p align="center"><img src="./imagesNotas/archivosReservados.png" /></p>
+</div>
+</div>
+<div id="outline-container-orgd693028" class="outline-4">
+<h4 id="orgd693028"><span class="section-number-4">6.4.2.</span> layout (app/layout.tsx)</h4>
+<div class="outline-text-4" id="text-6-4-2">
+<ul class="org-ul">
+<li>Diseño global que comparten una URL o segmentos hijos</li>
+<li>Los segmentos de tipo archivo deben tener las extensiones .js, .jsx, o .tsx</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org426b1d1" class="outline-4">
+<h4 id="org426b1d1"><span class="section-number-4">6.4.3.</span> page (app/page.tsx)</h4>
+<div class="outline-text-4" id="text-6-4-3">
+<ul class="org-ul">
+<li>Se encarga del diseño único para una URL</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgf31f40b" class="outline-4">
+<h4 id="orgf31f40b"><span class="section-number-4">6.4.4.</span> loading</h4>
+<div class="outline-text-4" id="text-6-4-4">
+<ul class="org-ul">
+<li>Componente que se muestra mientras carga una página con Suspense</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0c5536e" class="outline-4">
+<h4 id="org0c5536e"><span class="section-number-4">6.4.5.</span> not-found</h4>
+<div class="outline-text-4" id="text-6-4-5">
+<ul class="org-ul">
+<li>Componente que se muestra cuando un recurso no es encontado</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org9c154bc" class="outline-4">
+<h4 id="org9c154bc"><span class="section-number-4">6.4.6.</span> error</h4>
+<div class="outline-text-4" id="text-6-4-6">
+<ul class="org-ul">
+<li>Componente que se muestra cuando hay erroes inesperados</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org50fc253" class="outline-4">
+<h4 id="org50fc253"><span class="section-number-4">6.4.7.</span> route</h4>
+<div class="outline-text-4" id="text-6-4-7">
+<ul class="org-ul">
+<li>Componente para crear endpoints de una REST API</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org1259f54" class="outline-3">
+<h3 id="org1259f54"><span class="section-number-3">6.5.</span> app/page.tsx</h3>
+<div class="outline-text-3" id="text-6-5">
+<p>
+Este vendria siendo el index.html, en su lugar se llama page.tsx y está en la raíz de app. Los page.tsx son vistas/views
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #ffb86c; font-style: italic;">import</span> Link from <span style="color: #f3f99d;">"next/link"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> BootstrapCarousel from <span style="color: #f3f99d;">"@/components/BootstrapCarousel"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">function</span> HomePage() {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;section className=<span style="color: #f3f99d;">"hero text-center pd-y-extra banner banner_img1"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"container"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;h1 className=<span style="color: #f3f99d;">"display-4 fw-bold banner_titulo"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   SuperGYM
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;br /&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;span className=<span style="color: #f3f99d;">"text-primary"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Siquirres
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/span&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/h1&gt;
+                 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;p className=<span style="color: #f3f99d;">"hero_texto banner_parrafo mt-4"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Ofreciendo servicios de entrenamiento
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   a servicio del pueblo Siquirre&#241;o para
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   promover el ejercicio y el cuidado de la salud.
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/p&gt;
+                 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;p className=<span style="color: #f3f99d;">"fw-bold banner_parrafo"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Desde 2013 formando la importancia de cuidar
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   la salud mediante el ejercicio en Siquirres,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Lim&#243;n.
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/p&gt;
+                 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"mt-4"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Link
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   href=<span style="color: #f3f99d;">"/clientes"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"btn btn-primary btn-lg me-3"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Lista de miembros
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/Link&gt;
+                     
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Link
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   href=<span style="color: #f3f99d;">"/horarios"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"btn btn-outline-primary btn-lg"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Horarios disponibles
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/Link&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/section&gt;
+         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;section className=<span style="color: #f3f99d;">"seccion pd-y-extra pd-b-extra"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;h2 className=<span style="color: #f3f99d;">"text-center mb-5"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Nuestras Instalaciones
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/h2&gt;
+             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"container-xl"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;BootstrapCarousel /&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/section&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/&gt;
+<span style="color: #400c435655c8;"> </span>   );
+}
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgc5b0d1e" class="outline-3">
+<h3 id="orgc5b0d1e"><span class="section-number-3">6.6.</span> Correr la Aplicación</h3>
+<div class="outline-text-3" id="text-6-6">
+<p>
+Antes de correr la aplicación no olviden copiar las imagenes a la carpeta public/img
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">pnpm run dev
+</pre>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd75a5ee" class="outline-2">
+<h2 id="orgd75a5ee"><span class="section-number-2">7.</span> Parte II - CRUD</h2>
+<div class="outline-text-2" id="text-7">
+<p>
+Ahora procedamos a consumir una base de datos haciendo uso únicamente de Next.js, en este caso usaremos MongoDB. Verifiquen que la base de datos esté en ejecución por medio de MongoDB Compass
+</p>
+</div>
+<div id="outline-container-org79e8bcc" class="outline-3">
+<h3 id="org79e8bcc"><span class="section-number-3">7.1.</span> Estructura carpetas</h3>
+<div class="outline-text-3" id="text-7-1">
+<p>
+Procedemos a crear la estructura de carpetas y archivos requeridos para nuestro CRUD
+</p>
+<div class="org-src-container">
+<pre class="src src-bash"><span style="color: #606580; font-style: italic;"># </span><span style="color: #606580; font-style: italic;">carpetas</span>
+<span style="color: #9aedfe;">mkdir</span> lib models
+<span style="color: #9aedfe;">mkdir</span> -p components/{clientes,horarios}
+
+<span style="color: #9aedfe;">mkdir</span> -p app/clientes/nuevo
+<span style="color: #9aedfe;">mkdir</span> -p app/clientes/editar/[id]/
+
+<span style="color: #9aedfe;">mkdir</span> -p app/horarios/nuevo
+<span style="color: #9aedfe;">mkdir</span> -p app/horarios/editar/[id]/
+
+<span style="color: #9aedfe;">mkdir</span> -p app/api/horarios/[id]/
+
+<span style="color: #606580; font-style: italic;"># </span><span style="color: #606580; font-style: italic;">archivos en blanco</span>
+<span style="color: #9aedfe;">touch</span> lib/mongodb.ts
+<span style="color: #9aedfe;">touch</span> models/Cliente.ts
+<span style="color: #9aedfe;">touch</span> models/Horario.ts
+
+<span style="color: #9aedfe;">touch</span> components/clientes/FormularioCliente.tsx
+
+<span style="color: #9aedfe;">touch</span> components/horarios/BotonEliminar.tsx
+<span style="color: #9aedfe;">touch</span> components/horarios/FormularioHorario.tsx
+
+<span style="color: #9aedfe;">touch</span> app/clientes/actions.ts
+<span style="color: #9aedfe;">touch</span> app/clientes/page.tsx
+<span style="color: #9aedfe;">touch</span> app/clientes/nuevo/page.tsx
+<span style="color: #9aedfe;">touch</span> app/clientes/editar/[id]/page.tsx
+
+<span style="color: #9aedfe;">touch</span> app/horarios/page.tsx
+<span style="color: #9aedfe;">touch</span> app/horarios/nuevo/page.tsx
+<span style="color: #9aedfe;">touch</span> app/horarios/editar/[id]/page.tsx
+
+<span style="color: #9aedfe;">touch</span> app/api/horarios/route.ts
+<span style="color: #9aedfe;">touch</span> app/api/horarios/[id]/route.ts
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org0aea070" class="outline-3">
+<h3 id="org0aea070"><span class="section-number-3">7.2.</span> Diagrama de como debería de verse</h3>
+<div class="outline-text-3" id="text-7-2">
+<div class="org-src-container">
+<pre class="src src-bash">&#10095; tree -I <span style="color: #f3f99d;">'node_modules'</span>
+<span style="color: #ff6ac1;">.</span>
+&#9500;&#9472;&#9472; app
+&#9474;&#160;&#160; &#9500;&#9472;&#9472; api
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9492;&#9472;&#9472; horarios
+&#9474;&#160;&#160; &#9474;&#160;&#160;     &#9492;&#9472;&#9472; [id]
+&#9474;&#160;&#160; &#9474;&#160;&#160;         &#9492;&#9472;&#9472; route.ts
+&#9474;&#160;&#160; &#9500;&#9472;&#9472; clientes
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9500;&#9472;&#9472; actions.ts
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9500;&#9472;&#9472; editar
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9474;&#160;&#160; &#9492;&#9472;&#9472; [id]
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9474;&#160;&#160;     &#9492;&#9472;&#9472; page.tsx
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9500;&#9472;&#9472; nuevo
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9474;&#160;&#160; &#9492;&#9472;&#9472; page.tsx
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9492;&#9472;&#9472; page.tsx
+&#9474;&#160;&#160; &#9500;&#9472;&#9472; favicon.ico
+&#9474;&#160;&#160; &#9500;&#9472;&#9472; fonts
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9500;&#9472;&#9472; GeistMonoVF.woff
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9492;&#9472;&#9472; GeistVF.woff
+&#9474;&#160;&#160; &#9500;&#9472;&#9472; globals.css
+&#9474;&#160;&#160; &#9500;&#9472;&#9472; horarios
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9500;&#9472;&#9472; editar
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9474;&#160;&#160; &#9492;&#9472;&#9472; [id]
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9474;&#160;&#160;     &#9492;&#9472;&#9472; page.tsx
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9500;&#9472;&#9472; nuevo
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9474;&#160;&#160; &#9492;&#9472;&#9472; page.tsx
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9492;&#9472;&#9472; page.tsx
+&#9474;&#160;&#160; &#9500;&#9472;&#9472; layout.tsx
+&#9474;&#160;&#160; &#9492;&#9472;&#9472; page.tsx
+&#9500;&#9472;&#9472; components
+&#9474;&#160;&#160; &#9500;&#9472;&#9472; BootstrapCarousel.tsx
+&#9474;&#160;&#160; &#9500;&#9472;&#9472; clientes
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9492;&#9472;&#9472; FormularioCliente.tsx
+&#9474;&#160;&#160; &#9500;&#9472;&#9472; Footer.tsx
+&#9474;&#160;&#160; &#9500;&#9472;&#9472; horarios
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9500;&#9472;&#9472; BotonEliminar.tsx
+&#9474;&#160;&#160; &#9474;&#160;&#160; &#9492;&#9472;&#9472; FormularioHorario.tsx
+&#9474;&#160;&#160; &#9492;&#9472;&#9472; Navbar.tsx
+&#9500;&#9472;&#9472; lib
+&#9474;&#160;&#160; &#9492;&#9472;&#9472; mongodb.ts
+&#9500;&#9472;&#9472; models
+&#9474;&#160;&#160; &#9500;&#9472;&#9472; Cliente.ts
+&#9474;&#160;&#160; &#9492;&#9472;&#9472; Horario.ts
+&#9500;&#9472;&#9472; next.config.mjs
+&#9500;&#9472;&#9472; next-env.d.ts
+&#9500;&#9472;&#9472; package.json
+&#9500;&#9472;&#9472; pnpm-lock.yaml
+&#9500;&#9472;&#9472; pnpm-workspace.yaml
+&#9500;&#9472;&#9472; postcss.config.mjs
+&#9500;&#9472;&#9472; public
+&#9474;&#160;&#160; &#9492;&#9472;&#9472; img
+&#9474;&#160;&#160;     &#9500;&#9472;&#9472; banner1.jpg
+&#9474;&#160;&#160;     &#9500;&#9472;&#9472; banner2.jpg
+&#9474;&#160;&#160;     &#9500;&#9472;&#9472; galeria_01.jpg
+&#9474;&#160;&#160;     &#9500;&#9472;&#9472; galeria_02.jpg
+&#9474;&#160;&#160;     &#9500;&#9472;&#9472; galeria_03.jpg
+&#9474;&#160;&#160;     &#9492;&#9472;&#9472; galeria_04.jpg
+&#9500;&#9472;&#9472; README.md
+&#9500;&#9472;&#9472; tailwind.config.ts
+&#9492;&#9472;&#9472; tsconfig.json
+
+21 directories, 38 files
+
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org7e09b05" class="outline-3">
+<h3 id="org7e09b05"><span class="section-number-3">7.3.</span> Conexion a MongoDB lib/mongodb.ts</h3>
+<div class="outline-text-3" id="text-7-3">
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">// </span><span style="color: #606580; font-style: italic;">lib/mongodb.ts</span>
+<span style="color: #ffb86c; font-style: italic;">import</span> mongoose from <span style="color: #f3f99d;">"mongoose"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">MONGODB_URI</span> = process.env.MONGODB_URI;
+
+<span style="color: #ffb86c; font-style: italic;">if</span> (!MONGODB_URI) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">throw</span> <span style="color: #ffb86c; font-style: italic;">new</span> <span style="color: #9aedfe;">Error</span>(
+<span style="color: #400c435655c8;"> </span>   <span style="color: #f3f99d;">"MONGODB_URI no est&#225; definida en .env.local"</span>
+<span style="color: #400c435655c8;"> </span> );
+}
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> conectarDB() {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">if</span> (mongoose.connection.readyState &gt;= 1) {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">return</span>;
+<span style="color: #400c435655c8;"> </span> }
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">await</span> mongoose.connect(MONGODB_URI);
+}
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf2c6b4b" class="outline-3">
+<h3 id="orgf2c6b4b"><span class="section-number-3">7.4.</span> models</h3>
+<div class="outline-text-3" id="text-7-4">
+</div>
+<div id="outline-container-orgc3ea387" class="outline-4">
+<h4 id="orgc3ea387"><span class="section-number-4">7.4.1.</span> Cliente.ts</h4>
+<div class="outline-text-4" id="text-7-4-1">
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">// </span><span style="color: #606580; font-style: italic;">models/Cliente.ts</span>
+<span style="color: #ffb86c; font-style: italic;">import</span> mongoose, {
+<span style="color: #400c435655c8;"> </span>   Schema,
+<span style="color: #400c435655c8;"> </span>   model,
+<span style="color: #400c435655c8;"> </span>   models
+} from <span style="color: #f3f99d;">"mongoose"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">ClienteSchema</span> = <span style="color: #ffb86c; font-style: italic;">new</span> <span style="color: #9aedfe;">Schema</span>({
+<span style="color: #400c435655c8;"> </span>   nombre: {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   type: String,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   required: <span style="color: #5af78e;">true</span>,
+<span style="color: #400c435655c8;"> </span>   },
+ 
+<span style="color: #400c435655c8;"> </span>   horario: {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   type: Schema.Types.ObjectId,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   ref: <span style="color: #f3f99d;">"Horario"</span>,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   required: <span style="color: #5af78e;">true</span>,
+<span style="color: #400c435655c8;"> </span>   },
+});
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> models.Cliente || model(<span style="color: #f3f99d;">"Cliente"</span>, ClienteSchema);
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org70cd451" class="outline-4">
+<h4 id="org70cd451"><span class="section-number-4">7.4.2.</span> Horario.ts</h4>
+<div class="outline-text-4" id="text-7-4-2">
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">// </span><span style="color: #606580; font-style: italic;">models/Horario.ts</span>
+<span style="color: #ffb86c; font-style: italic;">import</span> mongoose, { Schema, model, models } from <span style="color: #f3f99d;">"mongoose"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">HorarioSchema</span> = <span style="color: #ffb86c; font-style: italic;">new</span> <span style="color: #9aedfe;">Schema</span>(
+<span style="color: #400c435655c8;"> </span> {
+<span style="color: #400c435655c8;"> </span>   dia: {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> type: String,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> required: <span style="color: #5af78e;">true</span>,
+<span style="color: #400c435655c8;"> </span>   },
+<span style="color: #400c435655c8;"> </span>   hora: {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> type: String,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> required: <span style="color: #5af78e;">true</span>,
+<span style="color: #400c435655c8;"> </span>   },
+<span style="color: #400c435655c8;"> </span> },
+<span style="color: #400c435655c8;"> </span> {
+<span style="color: #400c435655c8;"> </span>   timestamps: <span style="color: #5af78e;">true</span>,
+<span style="color: #400c435655c8;"> </span> }
+);
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> models.Horario || model(<span style="color: #f3f99d;">"Horario"</span>, HorarioSchema);
+</pre>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orge3b2d7a" class="outline-3">
+<h3 id="orge3b2d7a"><span class="section-number-3">7.5.</span> components</h3>
+<div class="outline-text-3" id="text-7-5">
+</div>
+<div id="outline-container-org5b7ff5c" class="outline-4">
+<h4 id="org5b7ff5c"><span class="section-number-4">7.5.1.</span> clientes</h4>
+<div class="outline-text-4" id="text-7-5-1">
+</div>
+<ol class="org-ol">
+<li><a id="org19d0403"></a>FormularioCliente.tsx<br />
+<div class="outline-text-5" id="text-7-5-1-1">
+<p>
+Componente formulario reutilizable que va a ser usado tanto para crear o editar un cliente
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">// </span><span style="color: #606580; font-style: italic;">components/clientes/FormularioCliente.tsx</span>
+<span style="color: #ffb86c; font-style: italic;">import</span> Horario from <span style="color: #f3f99d;">"@/models/Horario"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> { conectarDB } from <span style="color: #f3f99d;">"@/lib/mongodb"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> FormularioCliente({
+<span style="color: #400c435655c8;"> </span>   cliente,
+<span style="color: #400c435655c8;"> </span>   action,
+}: {
+<span style="color: #400c435655c8;"> </span>   cliente?: any;
+<span style="color: #400c435655c8;"> </span>   action: any;
+}) {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">await</span> conectarDB();
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">horarios</span> = <span style="color: #ffb86c; font-style: italic;">await</span> Horario.find().lean();
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;form action={action}&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"mb-3"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;label&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Nombre
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/label&gt;
+             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;input
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   name=<span style="color: #f3f99d;">"nombre"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   defaultValue={cliente?.nombre}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"form-control"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   required
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"mb-3"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;label&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Horario
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/label&gt;
+             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;select
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   name=<span style="color: #f3f99d;">"horario"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   defaultValue={cliente?.horario?._id}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"form-select"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   required
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;option value=<span style="color: #f3f99d;">""</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Seleccione
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/option&gt;
+                 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   {horarios.map((h: any) =&gt; (
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;option
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   key={h._id}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   value={h._id}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   {h.dia} - {h.hora}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/option&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   ))}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/select&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;button className=<span style="color: #f3f99d;">"btn btn-success"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Guardar
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/button&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/form&gt;
+<span style="color: #400c435655c8;"> </span>   );
+}
+</pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div id="outline-container-org598f5c4" class="outline-4">
+<h4 id="org598f5c4"><span class="section-number-4">7.5.2.</span> horarios</h4>
+<div class="outline-text-4" id="text-7-5-2">
+</div>
+<ol class="org-ol">
+<li><a id="org19a5722"></a>BotonEliminar.tsx<br />
+<div class="outline-text-5" id="text-7-5-2-1">
+<p>
+Creamos el client component que consiste en un boton para poder enviar la solicitud de eliminar un horario a la respectiva ruta API
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">// </span><span style="color: #606580; font-style: italic;">components/horarios/BotonEliminar.tsx</span>
+<span style="color: #f3f99d;">"use client"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">import</span> { useRouter } from <span style="color: #f3f99d;">"next/navigation"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">function</span> BotonEliminar({
+<span style="color: #400c435655c8;"> </span> id,
+}: {
+<span style="color: #400c435655c8;"> </span> id: string;
+}) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">router</span> = useRouter();
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> eliminar() {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">if</span> (!confirm(<span style="color: #f3f99d;">"&#191;Eliminar horario?"</span>)) {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">return</span>;
+<span style="color: #400c435655c8;"> </span>   }
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">await</span> fetch(<span style="color: #f3f99d;">`/api/horarios/${id}`</span>, {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> method: <span style="color: #f3f99d;">"DELETE"</span>,
+<span style="color: #400c435655c8;"> </span>   });
+ 
+<span style="color: #400c435655c8;"> </span>   router.refresh();
+<span style="color: #400c435655c8;"> </span> }
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   &lt;button
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> onClick={eliminar}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> className=<span style="color: #f3f99d;">"btn btn-danger btn-sm"</span>
+<span style="color: #400c435655c8;"> </span>   &gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> Eliminar
+<span style="color: #400c435655c8;"> </span>   &lt;/button&gt;
+<span style="color: #400c435655c8;"> </span> );
+}
+</pre>
+</div>
+</div>
+</li>
+<li><a id="orgdb1fe05"></a>FormularioHorario<br />
+<div class="outline-text-5" id="text-7-5-2-2">
+<p>
+client component usado para enviar una solicitud fetch a las rutas de la API para guardar o editar un horario.
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">// </span><span style="color: #606580; font-style: italic;">components/horarios/FormularioHorario.tsx</span>
+<span style="color: #f3f99d;">"use client"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">import</span> { useState } from <span style="color: #f3f99d;">"react"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> { useRouter } from <span style="color: #f3f99d;">"next/navigation"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">function</span> FormularioHorario({
+<span style="color: #400c435655c8;"> </span> horario,
+}: {
+<span style="color: #400c435655c8;"> </span> horario?: any;
+}) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">router</span> = useRouter();
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> [<span style="color: #ff5c57;">dia</span>, <span style="color: #ff5c57;">setDia</span>] = useState(
+<span style="color: #400c435655c8;"> </span>   horario?.dia || <span style="color: #f3f99d;">""</span>
+<span style="color: #400c435655c8;"> </span> );
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> [<span style="color: #ff5c57;">hora</span>, <span style="color: #ff5c57;">setHora</span>] = useState(
+<span style="color: #400c435655c8;"> </span>   horario?.hora || <span style="color: #f3f99d;">""</span>
+<span style="color: #400c435655c8;"> </span> );
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> guardar(<span style="color: #ff5c57;">e</span>: <span style="color: #ff5c57;">React</span>.<span style="color: #ff5c57;">FormEvent</span>) {
+<span style="color: #400c435655c8;"> </span>   e.preventDefault();
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">if</span> (horario) {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">await</span> fetch(<span style="color: #f3f99d;">`/api/horarios/${horario._id}`</span>, {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   method: <span style="color: #f3f99d;">"PUT"</span>,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   headers: {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> <span style="color: #f3f99d;">"Content-Type"</span>: <span style="color: #f3f99d;">"application/json"</span>,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   },
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   body: JSON.stringify({
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> dia,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> hora,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   }),
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> });
+<span style="color: #400c435655c8;"> </span>   } <span style="color: #ffb86c; font-style: italic;">else</span> {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">await</span> fetch(<span style="color: #f3f99d;">"/api/horarios"</span>, {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   method: <span style="color: #f3f99d;">"POST"</span>,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   headers: {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> <span style="color: #f3f99d;">"Content-Type"</span>: <span style="color: #f3f99d;">"application/json"</span>,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   },
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   body: JSON.stringify({
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> dia,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> hora,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   }),
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> });
+<span style="color: #400c435655c8;"> </span>   }
+ 
+<span style="color: #400c435655c8;"> </span>   router.push(<span style="color: #f3f99d;">"/horarios"</span>);
+<span style="color: #400c435655c8;"> </span>   router.refresh();
+<span style="color: #400c435655c8;"> </span> }
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   &lt;form onSubmit={guardar}&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;div className=<span style="color: #f3f99d;">"mb-3"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;label className=<span style="color: #f3f99d;">"form-label"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> D&#237;a
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/label&gt;
+     
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;input
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> className=<span style="color: #f3f99d;">"form-control"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> value={dia}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> onChange={(e) =&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   setDia(e.target.value)
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> }
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> required
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;/div&gt;
+     
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;div className=<span style="color: #f3f99d;">"mb-3"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;label className=<span style="color: #f3f99d;">"form-label"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> Hora
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/label&gt;
+     
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;input
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> type=<span style="color: #f3f99d;">"time"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> className=<span style="color: #f3f99d;">"form-control"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> value={hora}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> onChange={(e) =&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   setHora(e.target.value)
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> }
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> required
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;/div&gt;
+     
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;button className=<span style="color: #f3f99d;">"btn btn-success"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Guardar
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;/button&gt;
+<span style="color: #400c435655c8;"> </span>   &lt;/form&gt;
+<span style="color: #400c435655c8;"> </span> );
+}
+</pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org48c12bb" class="outline-3">
+<h3 id="org48c12bb"><span class="section-number-3">7.6.</span> app</h3>
+<div class="outline-text-3" id="text-7-6">
+</div>
+<div id="outline-container-org9c221eb" class="outline-4">
+<h4 id="org9c221eb"><span class="section-number-4">7.6.1.</span> clientes</h4>
+<div class="outline-text-4" id="text-7-6-1">
+<p>
+Consumo de la base de datos por medio de Server Actions
+Las Server Actions en Next.js son funciones que se ejecutan directamente en el servidor, pero que puedes invocar desde componentes React como si fueran funciones normales.
+Fueron introducidas para evitar tener que crear una API REST o endpoints manuales para operaciones sencillas
+</p>
+
+<ul class="org-ul">
+<li>CRUDs simples porque elimina bastante código repetitivo de APIs REST</li>
+</ul>
+<div class="org-src-container">
+<pre class="src src-txt">Formulario
+   ↓
+Server Action
+   ↓
+MongoDB
+</pre>
+</div>
+</div>
+<ol class="org-ol">
+<li><a id="orga915a96"></a>actions.ts<br />
+<div class="outline-text-5" id="text-7-6-1-1">
+<p>
+Aquí es donde estan las acciones del CRUD - Es el equivalente a controllers
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">// </span><span style="color: #606580; font-style: italic;">app/clientes/actions.ts</span>
+<span style="color: #f3f99d;">"use server"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">import</span> { revalidatePath } from <span style="color: #f3f99d;">"next/cache"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> { redirect } from <span style="color: #f3f99d;">"next/navigation"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">import</span> Cliente from <span style="color: #f3f99d;">"@/models/Cliente"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> { conectarDB } from <span style="color: #f3f99d;">"@/lib/mongodb"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> crearCliente(
+<span style="color: #400c435655c8;"> </span>   formData: FormData
+) {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">await</span> conectarDB();
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">nombre</span> = formData.get(<span style="color: #f3f99d;">"nombre"</span>);
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">horario</span> = formData.get(<span style="color: #f3f99d;">"horario"</span>);
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">await</span> Cliente.create({
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   nombre,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   horario,
+<span style="color: #400c435655c8;"> </span>   });
+ 
+<span style="color: #400c435655c8;"> </span>   revalidatePath(<span style="color: #f3f99d;">"/clientes"</span>);
+<span style="color: #400c435655c8;"> </span>   redirect(<span style="color: #f3f99d;">"/clientes"</span>);
+}
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> actualizarCliente(
+<span style="color: #400c435655c8;"> </span>   id: string,
+<span style="color: #400c435655c8;"> </span>   formData: FormData
+) {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">await</span> conectarDB();
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">await</span> Cliente.findByIdAndUpdate(id, {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   nombre: formData.get(<span style="color: #f3f99d;">"nombre"</span>),
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   horario: formData.get(<span style="color: #f3f99d;">"horario"</span>),
+<span style="color: #400c435655c8;"> </span>   });
+ 
+<span style="color: #400c435655c8;"> </span>   revalidatePath(<span style="color: #f3f99d;">"/clientes"</span>);
+<span style="color: #400c435655c8;"> </span>   redirect(<span style="color: #f3f99d;">"/clientes"</span>);
+}
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> eliminarCliente(
+<span style="color: #400c435655c8;"> </span>   formData: FormData
+) {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">await</span> conectarDB();
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">id</span> = formData.get(<span style="color: #f3f99d;">"id"</span>);
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">await</span> Cliente.findByIdAndDelete(id);
+ 
+<span style="color: #400c435655c8;"> </span>   revalidatePath(<span style="color: #f3f99d;">"/clientes"</span>);
+}
+</pre>
+</div>
+</div>
+</li>
+<li><a id="org2d6e6ca"></a>page.tsx<br />
+<div class="outline-text-5" id="text-7-6-1-2">
+<p>
+Es el index de clientes, muestra la tabla y hace uso de la funcion de conectar a la base de datos para conseguir a los clientes, ademas de la action de eliminarCliente para asi darle la funcionalidad al boton de eliminar un cliente
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">// </span><span style="color: #606580; font-style: italic;">app/clientes/page.tsx</span>
+<span style="color: #ffb86c; font-style: italic;">import</span> Link from <span style="color: #f3f99d;">"next/link"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">import</span> Cliente from <span style="color: #f3f99d;">"@/models/Cliente"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> { conectarDB } from <span style="color: #f3f99d;">"@/lib/mongodb"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">import</span> { eliminarCliente } from <span style="color: #f3f99d;">"./actions"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> ClientesPage() {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">await</span> conectarDB();
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">clientes</span> = <span style="color: #ffb86c; font-style: italic;">await</span> Cliente.find()
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   .populate(<span style="color: #f3f99d;">"horario"</span>)
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   .lean();
+     
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;section className=<span style="color: #f3f99d;">"container py-5"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"d-flex justify-content-between mb-4"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;h1&gt;Clientes&lt;/h1&gt;
+             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Link
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   href=<span style="color: #f3f99d;">"/clientes/nuevo"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"btn btn-primary h-50"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Nuevo Cliente
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/Link&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;table className=<span style="color: #f3f99d;">"table"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;thead&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;tr&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;th&gt;Nombre&lt;/th&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;th&gt;Horario&lt;/th&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;th&gt;Acciones&lt;/th&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/tr&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/thead&gt;
+             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;tbody&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   {clientes.map((c: any) =&gt; (
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;tr key={c._id}&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;td&gt;{c.nombre}&lt;/td&gt;
+                         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;td&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   {c.horario.dia} {c.horario.hora}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/td&gt;
+                         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;td className=<span style="color: #f3f99d;">"d-flex gap-2"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Link
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   href={<span style="color: #f3f99d;">`/clientes/editar/${c._id}`</span>}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"btn btn-warning btn-sm me-2"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Editar
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/Link&gt;
+                             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;form action={eliminarCliente}&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;input
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   type=<span style="color: #f3f99d;">"hidden"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   name=<span style="color: #f3f99d;">"id"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   value={c._id.toString()}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+                                 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;button className=<span style="color: #f3f99d;">"btn btn-danger btn-sm"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Eliminar
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/button&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/form&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/td&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/tr&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   ))}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/tbody&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/table&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/section&gt;
+<span style="color: #400c435655c8;"> </span>   );
+}
+</pre>
+</div>
+</div>
+</li>
+<li><a id="org895082d"></a>nuevo<br />
+<ol class="org-ol">
+<li><a id="org4952de3"></a>page.tsx<br />
+<div class="outline-text-6" id="text-7-6-1-3-1">
+<p>
+Carga el componente del formulario y la action para crear un cliente
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">// </span><span style="color: #606580; font-style: italic;">app/clientes/nuevo/page.tsx</span>
+<span style="color: #ffb86c; font-style: italic;">import</span> FormularioCliente from <span style="color: #f3f99d;">"@/components/clientes/FormularioCliente"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">import</span> { crearCliente } from <span style="color: #f3f99d;">"../actions"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">function</span> NuevoClientePage() {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;section className=<span style="color: #f3f99d;">"container py-5"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;h1&gt;Nuevo Cliente&lt;/h1&gt;
+         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;FormularioCliente
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   action={crearCliente}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/section&gt;
+<span style="color: #400c435655c8;"> </span>   );
+}
+</pre>
+</div>
+</div>
+</li>
+</ol>
+</li>
+<li><a id="org2d8e620"></a>editar<br />
+<ol class="org-ol">
+<li><a id="orgf3c1118"></a>[id]<br />
+<ol class="org-ol">
+<li><a id="orgc80fc99"></a>page.tsx<br />
+<div class="outline-text-7" id="text-7-6-1-4-1-1">
+<p>
+Carga el cliente, el componente formulario de cliente y junto con la accion de Actualizar cliente cargado con el id de la url. Tambien hace uso de la funcion de conexion para conseguir al cliente con ese id.
+Al componente formulario se le pasa la informacion del cliente y la action form para realizar el update
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">// </span><span style="color: #606580; font-style: italic;">app/clientes/editar/[id]/page.tsx</span>
+<span style="color: #ffb86c; font-style: italic;">import</span> FormularioCliente from <span style="color: #f3f99d;">"@/components/clientes/FormularioCliente"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">import</span> Cliente from <span style="color: #f3f99d;">"@/models/Cliente"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> { conectarDB } from <span style="color: #f3f99d;">"@/lib/mongodb"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">import</span> { actualizarCliente } from <span style="color: #f3f99d;">"../../actions"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> EditarClientePage({
+<span style="color: #400c435655c8;"> </span>   params,
+}: {
+<span style="color: #400c435655c8;"> </span>   params: { id: string };
+}) {
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">await</span> conectarDB();
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">cliente</span> = <span style="color: #ffb86c; font-style: italic;">await</span> Cliente.findById(
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   params.id
+<span style="color: #400c435655c8;"> </span>   ).populate(<span style="color: #f3f99d;">"horario"</span>);
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">action</span> = actualizarCliente.bind(
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #5af78e;">null</span>,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   params.id
+<span style="color: #400c435655c8;"> </span>   );
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;section className=<span style="color: #f3f99d;">"container py-5"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;h1&gt;Editar Cliente&lt;/h1&gt;
+         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;FormularioCliente
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   cliente={cliente}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   action={action}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   /&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/section&gt;
+<span style="color: #400c435655c8;"> </span>   );
+}
+</pre>
+</div>
+</div>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</div>
+<div id="outline-container-org1826211" class="outline-4">
+<h4 id="org1826211"><span class="section-number-4">7.6.2.</span> horarios</h4>
+<div class="outline-text-4" id="text-7-6-2">
+<p>
+Consumo de la base de datos por medio de una API en Next.js
+Sin server actions el usuario debe consumir los datos de una API Route mediante el uso de fetch
+</p>
+<div class="org-src-container">
+<pre class="src src-txt">Página
+   ↓
+fetch()
+   ↓
+API Route
+   ↓
+MongoDB
+</pre>
+</div>
+</div>
+<ol class="org-ol">
+<li><a id="orge329187"></a>page.tsx<br />
+<div class="outline-text-5" id="text-7-6-2-1">
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">/* </span><span style="color: #606580; font-style: italic;">app/horarios/page.tsx</span><span style="color: #606580; font-style: italic;"> */</span>
+<span style="color: #ffb86c; font-style: italic;">import</span> Link from <span style="color: #f3f99d;">"next/link"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> BotonEliminar from <span style="color: #f3f99d;">"@/components/horarios/BotonEliminar"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> obtenerHorarios() {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">res</span> = <span style="color: #ffb86c; font-style: italic;">await</span> fetch(
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #f3f99d;">"http://localhost:3000/api/horarios"</span>,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   cache: <span style="color: #f3f99d;">"no-store"</span>,
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   },
+<span style="color: #400c435655c8;"> </span>   );
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">return</span> res.json();
+}
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> HorariosPage() {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">horarios</span> = <span style="color: #ffb86c; font-style: italic;">await</span> obtenerHorarios();
+ 
+<span style="color: #400c435655c8;"> </span>   <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;section className=<span style="color: #f3f99d;">"container py-5"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;div className=<span style="color: #f3f99d;">"d-flex justify-content-between mb-4"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;h1&gt;Horarios&lt;/h1&gt;
+             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Link
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   href=<span style="color: #f3f99d;">"/horarios/nuevo"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"btn btn-primary h-50"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Nuevo Horario
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/Link&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/div&gt;
+         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;table className=<span style="color: #f3f99d;">"table table-striped"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;thead&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;tr&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;th&gt;D&#237;a&lt;/th&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;th&gt;Hora&lt;/th&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;th&gt;Acciones&lt;/th&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/tr&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/thead&gt;
+             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;tbody&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   {horarios.map((h: any) =&gt; (
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;tr key={h._id}&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;td&gt;{h.dia}&lt;/td&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;td&gt;{h.hora}&lt;/td&gt;
+                         
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;td&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;Link
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   href={<span style="color: #f3f99d;">`/horarios/editar/${h._id}`</span>}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   className=<span style="color: #f3f99d;">"btn btn-warning btn-sm me-2"</span>
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   Editar
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/Link&gt;
+                             
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;BotonEliminar id={h._id} /&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/td&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/tr&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   ))}
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/tbody&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/table&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span>   &lt;/section&gt;
+<span style="color: #400c435655c8;"> </span>   );
+}
+</pre>
+</div>
+</div>
+</li>
+<li><a id="org4bfd652"></a>nuevo<br />
+<ol class="org-ol">
+<li><a id="org885c1ad"></a>page.tsx<br />
+<div class="outline-text-6" id="text-7-6-2-2-1">
+<p>
+Vista para crear un horario
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">/* </span><span style="color: #606580; font-style: italic;">app/horarios/nuevo/page.tsx</span><span style="color: #606580; font-style: italic;"> */</span>
+<span style="color: #ffb86c; font-style: italic;">import</span> FormularioHorario from <span style="color: #f3f99d;">"@/components/horarios/FormularioHorario"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">function</span> NuevoHorarioPage() {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   &lt;section className=<span style="color: #f3f99d;">"container py-5"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;h1&gt;Nuevo Horario&lt;/h1&gt;
+     
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;FormularioHorario /&gt;
+<span style="color: #400c435655c8;"> </span>   &lt;/section&gt;
+<span style="color: #400c435655c8;"> </span> );
+}
+</pre>
+</div>
+</div>
+</li>
+</ol>
+</li>
+<li><a id="orgccc8c1a"></a>editar<br />
+<ol class="org-ol">
+<li><a id="org0ee728e"></a>[id]<br />
+<ol class="org-ol">
+<li><a id="org650dd53"></a>page.tsx<br />
+<div class="outline-text-7" id="text-7-6-2-3-1-1">
+<p>
+Vista para editar un horario
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">/* </span><span style="color: #606580; font-style: italic;">app/horarios/editar/[id]/page.tsx</span><span style="color: #606580; font-style: italic;"> */</span>
+<span style="color: #ffb86c; font-style: italic;">import</span> FormularioHorario from <span style="color: #f3f99d;">"@/components/horarios/FormularioHorario"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> obtenerHorario(<span style="color: #ff5c57;">id</span>: <span style="color: #ff5c57;">string</span>) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">res</span> = <span style="color: #ffb86c; font-style: italic;">await</span> fetch(
+<span style="color: #400c435655c8;"> </span>   <span style="color: #f3f99d;">`http://localhost:3000/api/horarios/${id}`</span>,
+<span style="color: #400c435655c8;"> </span>   {
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> cache: <span style="color: #f3f99d;">"no-store"</span>,
+<span style="color: #400c435655c8;"> </span>   }
+<span style="color: #400c435655c8;"> </span> );
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">return</span> res.json();
+}
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">default</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> EditarHorarioPage({
+<span style="color: #400c435655c8;"> </span> params,
+}: {
+<span style="color: #400c435655c8;"> </span> params: Promise&lt;{ id: string }&gt;;
+}) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> { id } = <span style="color: #ffb86c; font-style: italic;">await</span> params;
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">horario</span> = <span style="color: #ffb86c; font-style: italic;">await</span> obtenerHorario(id);
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">return</span> (
+<span style="color: #400c435655c8;"> </span>   &lt;section className=<span style="color: #f3f99d;">"container py-5"</span>&gt;
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;h1&gt;Editar Horario&lt;/h1&gt;
+     
+<span style="color: #400c435655c8;"> </span>   <span style="color: #400c435655c8;"> </span> &lt;FormularioHorario horario={horario} /&gt;
+<span style="color: #400c435655c8;"> </span>   &lt;/section&gt;
+<span style="color: #400c435655c8;"> </span> );
+}
+</pre>
+</div>
+</div>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</div>
+<div id="outline-container-orge74d025" class="outline-4">
+<h4 id="orge74d025"><span class="section-number-4">7.6.3.</span> api</h4>
+<div class="outline-text-4" id="text-7-6-3">
+</div>
+<ol class="org-ol">
+<li><a id="orgdbdaee0"></a>horarios<br />
+<ol class="org-ol">
+<li><a id="org2a8a8ba"></a>route.ts<br />
+<div class="outline-text-6" id="text-7-6-3-1-1">
+<p>
+Rutas para ver todos los horarios y para crear un horario
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">// </span><span style="color: #606580; font-style: italic;">app/api/horarios/route.ts</span>
+<span style="color: #ffb86c; font-style: italic;">import</span> { NextResponse } from <span style="color: #f3f99d;">"next/server"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> { conectarDB } from <span style="color: #f3f99d;">"@/lib/mongodb"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> Horario from <span style="color: #f3f99d;">"@/models/Horario"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> GET() {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">await</span> conectarDB();
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">horarios</span> = <span style="color: #ffb86c; font-style: italic;">await</span> Horario.find().sort({
+<span style="color: #400c435655c8;"> </span>   dia: 1,
+<span style="color: #400c435655c8;"> </span>   hora: 1,
+<span style="color: #400c435655c8;"> </span> });
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">return</span> NextResponse.json(horarios);
+}
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> POST(<span style="color: #ff5c57;">req</span>: <span style="color: #ff5c57;">Request</span>) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">await</span> conectarDB();
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">body</span> = <span style="color: #ffb86c; font-style: italic;">await</span> req.json();
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">horario</span> = <span style="color: #ffb86c; font-style: italic;">await</span> Horario.create({
+<span style="color: #400c435655c8;"> </span>   dia: body.dia,
+<span style="color: #400c435655c8;"> </span>   hora: body.hora,
+<span style="color: #400c435655c8;"> </span> });
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">return</span> NextResponse.json(horario);
+}
+</pre>
+</div>
+</div>
+</li>
+<li><a id="org84d402b"></a>[id]<br />
+<ol class="org-ol">
+<li><a id="org5f464d8"></a>route.ts<br />
+<div class="outline-text-7" id="text-7-6-3-1-2-1">
+<p>
+Rutas para leer, actualizar, o eliminar un horario en especifico
+</p>
+<div class="org-src-container">
+<pre class="src src-js"><span style="color: #606580; font-style: italic;">// </span><span style="color: #606580; font-style: italic;">api/horarios/[id]/route.ts</span>
+<span style="color: #ffb86c; font-style: italic;">import</span> { NextResponse } from <span style="color: #f3f99d;">"next/server"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> { conectarDB } from <span style="color: #f3f99d;">"@/lib/mongodb"</span>;
+<span style="color: #ffb86c; font-style: italic;">import</span> Horario from <span style="color: #f3f99d;">"@/models/Horario"</span>;
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> GET(
+<span style="color: #400c435655c8;"> </span> req: Request,
+<span style="color: #400c435655c8;"> </span> { params }: { params: Promise&lt;{ id: string }&gt; }
+) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">await</span> conectarDB();
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> { id } = <span style="color: #ffb86c; font-style: italic;">await</span> params;
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">horario</span> = <span style="color: #ffb86c; font-style: italic;">await</span> Horario.findById(id);
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">return</span> NextResponse.json(horario);
+}
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> PUT(
+<span style="color: #400c435655c8;"> </span> req: Request,
+<span style="color: #400c435655c8;"> </span> { params }: { params: Promise&lt;{ id: string }&gt; }
+) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">await</span> conectarDB();
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> { id } = <span style="color: #ffb86c; font-style: italic;">await</span> params;
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">body</span> = <span style="color: #ffb86c; font-style: italic;">await</span> req.json();
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> <span style="color: #ff5c57;">horario</span> = <span style="color: #ffb86c; font-style: italic;">await</span> Horario.findByIdAndUpdate(
+<span style="color: #400c435655c8;"> </span>   id,
+<span style="color: #400c435655c8;"> </span>   body,
+<span style="color: #400c435655c8;"> </span>   { <span style="color: #ffb86c; font-style: italic;">new</span>: <span style="color: #5af78e;">true</span> }
+<span style="color: #400c435655c8;"> </span> );
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">return</span> NextResponse.json(horario);
+}
+
+<span style="color: #ffb86c; font-style: italic;">export</span> <span style="color: #ffb86c; font-style: italic;">async</span> <span style="color: #ffb86c; font-style: italic;">function</span> DELETE(
+<span style="color: #400c435655c8;"> </span> req: Request,
+<span style="color: #400c435655c8;"> </span> { params }: { params: Promise&lt;{ id: string }&gt; }
+) {
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">await</span> conectarDB();
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">const</span> { id } = <span style="color: #ffb86c; font-style: italic;">await</span> params;
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">await</span> Horario.findByIdAndDelete(id);
+ 
+<span style="color: #400c435655c8;"> </span> <span style="color: #ffb86c; font-style: italic;">return</span> NextResponse.json({
+<span style="color: #400c435655c8;"> </span>   mensaje: <span style="color: #f3f99d;">"Horario eliminado"</span>,
+<span style="color: #400c435655c8;"> </span> });
+}
+</pre>
+</div>
+</div>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org0930e62" class="outline-3">
+<h3 id="org0930e62"><span class="section-number-3">7.7.</span> Correr la Aplicación</h3>
+<div class="outline-text-3" id="text-7-7">
+<p>
+En caso de haber detenido la aplicación, vuelva a iniciarla
+</p>
+<div class="org-src-container">
+<pre class="src src-bash">pnpm run dev
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: Alejandro Salazar y Angelin Aguilar</p>
+<p class="date">Created: 2026-06-19 vie 22:49</p>
+</div>
+</body>
+</html>

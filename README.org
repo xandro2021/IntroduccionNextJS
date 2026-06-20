@@ -7,8 +7,7 @@
 #+CAPTION: Universidad de Costa Rica Sede de Siquirres
 #+attr_html: :width 50 px
 #+attr_html: :height 50 px
-#+html: <p align="center"><img src="https://drive.google.com/file/d/14LLgP0VKJaSKwyGk9F8-Rjt3ufOmd-8y/view?usp=drive_link" /></p>
-[[https://drive.google.com/file/d/14LLgP0VKJaSKwyGk9F8-Rjt3ufOmd-8y/view?usp=drive_link][UCR]]
+#+html: <p align="center"><img src="./imagesNotas/UCR.png" /></p>
 ** Descripción
 Implementación de un Sitio Web dinámico con Next.js
 ** Curso
@@ -643,12 +642,6 @@ export default function RootLayout({
 
 ** Archivos Reservados en Next
 Ayudan a organizar los proyectos donde cada carpeta será una ruta. Si quiero que el proyecto tenga la ruta /products/news entonces debo de crear las carpetas respectivas carpetas de products y dentro la carpeta o archivo de news
-#+NAME: UCR
-#+CAPTION: Universidad de Costa Rica Sede de Siquirres
-#+attr_html: :width 50 px
-#+attr_html: :height 50 px
-#+html: <p align="center"><img src="https://drive.google.com/file/d/1gM_pJk9oPNZJGH3ulq1t33djhqZ8Dga2/view?usp=drive_link" /></p>
-[[https://drive.google.com/file/d/1gM_pJk9oPNZJGH3ulq1t33djhqZ8Dga2/view?usp=drive_link][archivosReservados]]
 *** Imagen de archivos reservados
 #+NAME: archivosReservados
 #+CAPTION: Imagen de archivos reservados
